@@ -33,7 +33,7 @@ for_window [shell="x_wayland"] title_format "%class - %title"
 #################
 # Window Colors #
 #################
-include ~/.config/sway/colors.conf
+include ~/.config/sway/config.d/colors.conf
 
 # class                   border                background            text             indicator          child_border
 client.focused            $focused_border       $focused_background   $focused_text    $focused_accent    $focused_accent
