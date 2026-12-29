@@ -33,27 +33,15 @@ for_window [shell="x_wayland"] title_format "%class - %title"
 #################
 # Window Colors #
 #################
-# Define colors variables:
-set $darkblue       #0d3138
-set $lightblue      #80aa9e
-set $urgentred      #fb4934
-set $white          #e2cca9
-set $black          #141617
-set $purple         #d3869b
-set $darkgrey       #282828
-set $grey           #3c3836
-set $mediumgrey     #504945
-set $yellowbrown    #e9b143
-set $orange         #8a5328
+include ~/.config/sway/colors.conf
 
-# define colors for windows:
-#class                      border      bground     text        indicator       child_border
-client.focused              $lightblue  $darkblue   $white      $orange         $orange
-client.focused_inactive     $darkblue   $darkblue   $grey       $black          $black
-client.unfocused            $darkblue   $darkblue   $grey       $darkgrey       $darkgrey
-client.urgent               $urgentred  $urgentred  $white      $yellowbrown    $urgentred
-client.placeholder          $darkblue   $darkblue   $grey       $orange         $orange
-client.background           $white
+# class                   border                background            text             indicator          child_border
+client.focused            $focused_border       $focused_background   $focused_text    $focused_accent    $focused_accent
+client.focused_inactive   $unfocused_background $unfocused_background $unfocused_text  $inactive_accent   $inactive_accent
+client.unfocused          $unfocused_background $unfocused_background $unfocused_text  $unfocused_accent  $unfocused_accent
+client.urgent             $urgent_background    $urgent_background    $urgent_text     $urgent_indicator  $urgent_background
+client.placeholder        $unfocused_background $unfocused_background $unfocused_text  $focused_accent    $focused_accent
+client.background         $desktop_background
 
 ##############
 # Status Bar #

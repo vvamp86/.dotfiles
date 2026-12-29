@@ -14,16 +14,6 @@ normal = { family = "FiraCode Nerd Font", style = "Light" }
 style = { shape = "Underline" , blinking = "Always" }
 vi_mode_style = { shape = "Block", blinking = "Always" }
 
-[colors.primary]
-foreground = "#e2cca9"
-background = "#141617"
+[general]
+import = ["~/.config/alacritty/colors.toml"]
 
-[colors.normal]
-black   = "#181818"
-red     = "#f2594b"
-green   = "#b0b846"
-yellow  = "#e9b143"
-blue    = "#80aa9e"
-magenta = "#d3869b"
-cyan    = "#8bba7f"
-white   = "#FFFFFF"

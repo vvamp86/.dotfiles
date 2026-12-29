@@ -1,3 +1,5 @@
+@import "colors.css";
+
 * {
   padding: 0;
   margin: 0;
@@ -10,7 +12,7 @@
 }
 
 window#waybar {
-  background: #282828;
+  background: @background;
   padding: 3px 0;
 }
 
@@ -45,7 +47,7 @@ window#waybar.hidden {
 #custom-powermenu {
   font-family: FiraCode Nerd Font;
   font-size: 12px;
-  color: #282828;
+  color: @background;
   margin-right: 6px;
   margin-left: 6px;
   padding: 0px 0px;
@@ -58,12 +60,12 @@ window#waybar.hidden {
 /* sway modules */
 /* ======================================================== */
 #workspaces {
-  color: #ebdbb2;
-  border-bottom-color: #ebdbb2;
+  color: @workspace-foreground;
+  border-bottom-color: @workspace-foreground;
 }
 
 #workspaces button {
-  color: #ebdbb2;
+  color: @workspace-foreground;
   border-radius: 0;
   margin-bottom: 0.5px;
   margin-top: 0.5px;
@@ -74,180 +76,136 @@ window#waybar.hidden {
 }
 
 #workspaces button:hover {
-  background: #473c29;
+  background: @workspace-hover;
 }
 
 #workspaces button.focused {
-  background: #d8a657;
-  color: #141617;
+  background: @workspace-focused-background;
+  color: @workspace-focused-foreground;
   font-weight: bold;
 }
 
 #workspaces button.urgent {
-  background: #ea6962;
+  background: @workspace-urgent;
 }
 
 #mode {
-  color: #ebdbb2;
-  background: #ea6962;
+  color: @foreground;
+  background: @workspace-urgent;
 }
-
-/* ======================================================== */
-/* window */
-/* ======================================================== */
-/* #window {
-  color: #282828;
-  background: #83a598;
-  border-radius: 0;
-  margin-top: 2px;
-  margin-bottom: 2px;
-  margin-left: 6px;
-  margin-right: 6px;
-  padding: 3px 7px;
-  border-bottom-color: #5a8b8c;
-} */
-
-/* window#waybar.empty #window {
-  margin: 0;
-  padding: 0;
-  background: transparent;
-  color: transparent;
-  border-bottom: none;
-} */
-
 
 /* ======================================================== */
 /* Network module */
 /* ======================================================== */
 #network {
-  color: #e78a4e;
-  border-bottom-color: #e78a4e;
+  color: @network-normal;
+  border-bottom-color: @network-normal;
 }
 
 #network.disconnected {
-  color: #cc241d;
-  border-bottom-color: #cc241d;
+  color: @network-disconnected;
+  border-bottom-color: @network-disconnected;
 }
 
 /* ======================================================== */
 /* Audio module */
 /* ======================================================== */
 #wireplumber {
-  color: #7daea3;
-  border-bottom-color: #7daea3;
+  color: @audio-normal;
+  border-bottom-color: @audio-normal;
 }
 
 #wireplumber.muted {
-  color: #ea6962;
-  border-bottom-color: #ea6962;
+  color: @audio-muted;
+  border-bottom-color: @audio-muted;
 }
 
 /* ======================================================== */
 /* cpu */
 /* ======================================================== */
 #cpu {
-  color: #b8bb26;
-  border-bottom-color: #b8bb26;
+  color: @cpu;
+  border-bottom-color: @cpu;
 }
 
 /* ======================================================== */
 /* memory */
 /* ======================================================== */
 #memory {
-  color: #d3869b;
-  border-bottom-color: #d38b9b;
+  color: @memory;
+  border-bottom-color: @memory-border;
 }
 
 /* ======================================================== */
 /* backlight */
 /* ======================================================== */
 #backlight {
-  color: #d8a657;
-  border-bottom-color: #d8a657;
+  color: @backlight;
+  border-bottom-color: @backlight;
 }
 
 /* ======================================================== */
 /* storage */
 /* ======================================================== */
 #disk {
-  color: #fe8019;
-  border-bottom-color: #fe8019;
+  color: @disk;
+  border-bottom-color: @disk;
 }
 
 /* ======================================================== */
 /* battery */
 /* ======================================================== */
 #battery {
-  color: #89b482;
-  border-bottom-color: #89b482;
+  color: @battery;
+  border-bottom-color: @battery;
 }
 
 #battery.charging,
 #battery.plugged {
-  color: #89b482;
-  border-bottom-color: #89b482;
-  background: #333e34;
+  color: @battery;
+  border-bottom-color: @battery;
+  background: alpha(@battery, 0.2);
 
 }
 
 #battery.critical:not(.charging) {
-  color: #fb4934;
-  border-bottom-color: #fb4934;
+  color: @battery-critical;
+  border-bottom-color: @battery-critical;
 }
 
 /* ======================================================== */
 /* clock */
 /* ======================================================== */
 #clock {
-  color: #a9b665;
-  border-bottom-color: #a9b665;
+  color: @clock;
+  border-bottom-color: @clock;
 }
 
 /* ======================================================== */
 /* tray */
 /* ======================================================== */
 #tray {
-  border-bottom-color: #ddc7a1;
+  border-bottom-color: @tray;
 }
 
 /* ======================================================== */
 /* custom-launcher */
 /* ======================================================== */
 #custom-launcher {
-  color: #076678;
-  border-bottom-color: #076678;
+  color: @launcher;
+  border-bottom-color: @launcher;
 }
-
-/* ======================================================== */
-/* custom-bluetooth */
-/* ======================================================== */
-/*
-#custom-bluetooth {
-  color: #458588;
-  border-bottom-color: #458588;
-}
-*/
-
-/* ======================================================== */
-/* custom-updates */
-/* ======================================================== */
-/*
-#custom-updates {
-  color: #fabd2f;
-  border-bottom-color: #fabd2f;
-}
-*/
 
 /* ======================================================== */
 /* Media player */
 /* ======================================================== */
 #mpris {
-  color: #689d6a;
-  border-bottom-color: #689d6a;
+  color: @media;
+  border-bottom-color: @media;
 }
 
 #mpris:hover {
-  background: #504945;
+  background: @surface-alt;
 }
 
 /* ======================================================== */
@@ -267,108 +225,107 @@ window#waybar.hidden {
   border-radius: 0;
   margin: 2px 1px;
   padding: 2px 2px;
-  color: #ebdbb2;
-  border-bottom: 2px solid #928374;
+  color: @taskbar-foreground;
+  border-bottom: 2px solid @taskbar-border;
   min-width: 14px;
 }
 
 #taskbar button.active {
-  border-bottom-color: #b8bb26;
+  border-bottom-color: @taskbar-active;
 }
 
 #taskbar button:hover {
-  border-bottom-color: #79740e;
+  border-bottom-color: @taskbar-hover;
 }
 
 #taskbar button.urgent {
-  border-bottom-color: #fb4934;
+  border-bottom-color: @taskbar-urgent;
 }
 
 /* ======================================================== */
 /* Power Profile Status                                     */
 /* ======================================================== */
 #custom-ppd-status.power-saver {
-    color: #407437;
-    border-bottom-color: #407437;
+    color: @power-saver;
+    border-bottom-color: @power-saver;
 }
 
 #custom-ppd-status.balanced {
-    color: #fabd2f;
-    border-bottom-color: #fabd2f;
-    background-color: rgba(250, 189, 47, 0.1);
+    color: @power-balanced;
+    border-bottom-color: @power-balanced;
+    background-color: alpha(@power-balanced, 0.1);
 }
 
 #custom-ppd-status.performance {
-    color: #fb4934; /* Gruvbox red */
-    border-bottom-color: #fb4934;
-    background-color: rgba(251, 73, 52, 0.1);
+    color: @power-performance;
+    border-bottom-color: @power-performance;
+    background-color: alpha(@power-performance, 0.1);
 }
 
 #custom-ppd-status:hover {
-    background-color: rgba(60, 56, 54, 0.5);
+    background-color: alpha(@surface, 0.5);
 }
 
 #custom-powermenu {
-    color: #cc241d;
-    border-bottom-color: #cc241d;
+    color: @powermenu;
+    border-bottom-color: @powermenu;
 }
 
 /* ======================================================== */
 /* Application Launchers                                    */
 /* ======================================================== */
 #custom-terminal {
-    color: #83a598;
-    border-bottom-color: #83a598;
+    color: @launcher-terminal;
+    border-bottom-color: @launcher-terminal;
 }
 #custom-terminal:hover {
-    background-color: rgba(131, 165, 152, 0.2);
+    background-color: alpha(@launcher-terminal, 0.2);
 }
 
 #custom-browser {
-    color: #fb4934;
-    border-bottom-color: #fb4934;
+    color: @launcher-browser;
+    border-bottom-color: @launcher-browser;
 }
 #custom-browser:hover {
-    background-color: rgba(251, 73, 52, 0.2);
+    background-color: alpha(@launcher-browser, 0.2);
 }
 
 #custom-files {
-    color: #d3869b;
-    border-bottom-color: #d3869b;
+    color: @launcher-files;
+    border-bottom-color: @launcher-files;
 }
 #custom-files:hover {
-    background-color: rgba(211, 134, 155, 0.2);
+    background-color: alpha(@launcher-files, 0.2);
 }
 
 #custom-mail {
-    color: #fabd2f;
-    border-bottom-color: #fabd2f;
+    color: @launcher-mail;
+    border-bottom-color: @launcher-mail;
 }
 #custom-mail:hover {
-    background-color: rgba(250, 189, 47, 0.2);
+    background-color: alpha(@launcher-mail, 0.2);
 }
 
 #custom-text {
-    color: #458588;
-    border-bottom-color: #458588;
+    color: @launcher-text;
+    border-bottom-color: @launcher-text;
 }
 #custom-text:hover {
-    background-color: rgba(69, 133, 136, 0.2);
+    background-color: alpha(@launcher-text, 0.2);
 }
 
 #custom-music {
-    color: #b8bb26;
-    border-bottom-color: #b8bb26;
+    color: @launcher-music;
+    border-bottom-color: @launcher-music;
 }
 #custom-music:hover {
-    background-color: rgba(184, 187, 38, 0.2);
+    background-color: alpha(@launcher-music, 0.2);
 }
 
 #custom-notes {
-    color: #924f79;
-    border-bottom-color: #924f79;
+    color: @launcher-notes;
+    border-bottom-color: @launcher-notes;
 }
 #custom-notes:hover {
-    background-color: rgba(146, 79, 121, 0.2);
+    background-color: alpha(@launcher-notes, 0.2);
 }
-

@@ -1,0 +1,331 @@
+@import "colors.css";
+
+* {
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+  border-radius: 0px;
+  border: none;
+  text-shadow: none;
+  transition: none;
+  box-shadow: none;
+}
+
+window#waybar {
+  background: @background;
+  padding: 3px 0;
+}
+
+window#waybar.hidden {
+  opacity: 0.90;
+}
+
+#custom-terminal,
+#custom-browser,
+#custom-files,
+#custom-mail,
+#custom-text,
+#custom-music,
+#custom-notes,
+#window,
+#custom-updates,
+#tray,
+#network,
+#disk,
+#wireplumber,
+#battery,
+#backlight,
+#clock,
+#memory,
+#cpu,
+#custom-launcher,
+#custom-bluetooth,
+#mpris,
+#workspaces,
+#mode,
+#custom-ppd-status,
+#custom-powermenu {
+  font-family: FiraCode Nerd Font;
+  font-size: 12px;
+  color: @background;
+  margin-right: 6px;
+  margin-left: 6px;
+  padding: 0px 0px;
+  border-bottom: 2.5px solid;
+  margin-top: 0.5px;
+  margin-bottom: 0.5px;
+}
+
+/* ======================================================== */
+/* sway modules */
+/* ======================================================== */
+#workspaces {
+  color: @workspace-foreground;
+  border-bottom-color: @workspace-foreground;
+}
+
+#workspaces button {
+  color: @workspace-foreground;
+  border-radius: 0;
+  margin-bottom: 0.5px;
+  margin-top: 0.5px;
+  margin-right: 2px;
+  margin-left: 2px;
+  min-width: 10px;
+  padding: 0px 0px;
+}
+
+#workspaces button:hover {
+  background: @workspace-hover;
+}
+
+#workspaces button.focused {
+  background: @workspace-focused-background;
+  color: @workspace-focused-foreground;
+  font-weight: bold;
+}
+
+#workspaces button.urgent {
+  background: @workspace-urgent;
+}
+
+#mode {
+  color: @foreground;
+  background: @workspace-urgent;
+}
+
+/* ======================================================== */
+/* Network module */
+/* ======================================================== */
+#network {
+  color: @network-normal;
+  border-bottom-color: @network-normal;
+}
+
+#network.disconnected {
+  color: @network-disconnected;
+  border-bottom-color: @network-disconnected;
+}
+
+/* ======================================================== */
+/* Audio module */
+/* ======================================================== */
+#wireplumber {
+  color: @audio-normal;
+  border-bottom-color: @audio-normal;
+}
+
+#wireplumber.muted {
+  color: @audio-muted;
+  border-bottom-color: @audio-muted;
+}
+
+/* ======================================================== */
+/* cpu */
+/* ======================================================== */
+#cpu {
+  color: @cpu;
+  border-bottom-color: @cpu;
+}
+
+/* ======================================================== */
+/* memory */
+/* ======================================================== */
+#memory {
+  color: @memory;
+  border-bottom-color: @memory-border;
+}
+
+/* ======================================================== */
+/* backlight */
+/* ======================================================== */
+#backlight {
+  color: @backlight;
+  border-bottom-color: @backlight;
+}
+
+/* ======================================================== */
+/* storage */
+/* ======================================================== */
+#disk {
+  color: @disk;
+  border-bottom-color: @disk;
+}
+
+/* ======================================================== */
+/* battery */
+/* ======================================================== */
+#battery {
+  color: @battery;
+  border-bottom-color: @battery;
+}
+
+#battery.charging,
+#battery.plugged {
+  color: @battery;
+  border-bottom-color: @battery;
+  background: alpha(@battery, 0.2);
+
+}
+
+#battery.critical:not(.charging) {
+  color: @battery-critical;
+  border-bottom-color: @battery-critical;
+}
+
+/* ======================================================== */
+/* clock */
+/* ======================================================== */
+#clock {
+  color: @clock;
+  border-bottom-color: @clock;
+}
+
+/* ======================================================== */
+/* tray */
+/* ======================================================== */
+#tray {
+  border-bottom-color: @tray;
+}
+
+/* ======================================================== */
+/* custom-launcher */
+/* ======================================================== */
+#custom-launcher {
+  color: @launcher;
+  border-bottom-color: @launcher;
+}
+
+/* ======================================================== */
+/* Media player */
+/* ======================================================== */
+#mpris {
+  color: @media;
+  border-bottom-color: @media;
+}
+
+#mpris:hover {
+  background: @surface-alt;
+}
+
+/* ======================================================== */
+/* Taskbar */
+/* ======================================================== */
+#taskbar {
+  background: transparent;
+  padding: 0;
+  margin-left: 6px;
+  margin-right: 6px;
+  border-bottom: none;
+}
+
+#taskbar button {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  margin: 2px 1px;
+  padding: 2px 2px;
+  color: @taskbar-foreground;
+  border-bottom: 2px solid @taskbar-border;
+  min-width: 14px;
+}
+
+#taskbar button.active {
+  border-bottom-color: @taskbar-active;
+}
+
+#taskbar button:hover {
+  border-bottom-color: @taskbar-hover;
+}
+
+#taskbar button.urgent {
+  border-bottom-color: @taskbar-urgent;
+}
+
+/* ======================================================== */
+/* Power Profile Status                                     */
+/* ======================================================== */
+#custom-ppd-status.power-saver {
+    color: @power-saver;
+    border-bottom-color: @power-saver;
+}
+
+#custom-ppd-status.balanced {
+    color: @power-balanced;
+    border-bottom-color: @power-balanced;
+    background-color: alpha(@power-balanced, 0.1);
+}
+
+#custom-ppd-status.performance {
+    color: @power-performance;
+    border-bottom-color: @power-performance;
+    background-color: alpha(@power-performance, 0.1);
+}
+
+#custom-ppd-status:hover {
+    background-color: alpha(@surface, 0.5);
+}
+
+#custom-powermenu {
+    color: @powermenu;
+    border-bottom-color: @powermenu;
+}
+
+/* ======================================================== */
+/* Application Launchers                                    */
+/* ======================================================== */
+#custom-terminal {
+    color: @launcher-terminal;
+    border-bottom-color: @launcher-terminal;
+}
+#custom-terminal:hover {
+    background-color: alpha(@launcher-terminal, 0.2);
+}
+
+#custom-browser {
+    color: @launcher-browser;
+    border-bottom-color: @launcher-browser;
+}
+#custom-browser:hover {
+    background-color: alpha(@launcher-browser, 0.2);
+}
+
+#custom-files {
+    color: @launcher-files;
+    border-bottom-color: @launcher-files;
+}
+#custom-files:hover {
+    background-color: alpha(@launcher-files, 0.2);
+}
+
+#custom-mail {
+    color: @launcher-mail;
+    border-bottom-color: @launcher-mail;
+}
+#custom-mail:hover {
+    background-color: alpha(@launcher-mail, 0.2);
+}
+
+#custom-text {
+    color: @launcher-text;
+    border-bottom-color: @launcher-text;
+}
+#custom-text:hover {
+    background-color: alpha(@launcher-text, 0.2);
+}
+
+#custom-music {
+    color: @launcher-music;
+    border-bottom-color: @launcher-music;
+}
+#custom-music:hover {
+    background-color: alpha(@launcher-music, 0.2);
+}
+
+#custom-notes {
+    color: @launcher-notes;
+    border-bottom-color: @launcher-notes;
+}
+#custom-notes:hover {
+    background-color: alpha(@launcher-notes, 0.2);
+}

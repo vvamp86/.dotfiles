@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# ~/.config/waybar/scripts/privacy-widget.sh
+
+# --- Configuration ---
+# Set your camera device(s). Usually /dev/video0, but some laptops use /dev/video1.
+CAMERA_DEVICE="/dev/video0"
+# Icon to display when camera is active
+CAMERA_ICON="󰄀"
+# Icon to display when microphone is active
+MIC_ICON="󰍬"
+# Icon to display when neither is active
+IDLE_ICON=""
+# Separator between icons if both are active
+SEPARATOR=" "
+# --- End Configuration ---
+
+# Initialize status variables
+camera_active=false
+mic_active=false
+camera_tooltip=""
+mic_tooltip=""
+
+# Check for camera usage via fuser
+if command -v fuser >/dev/null 2>&1 && [ -e "$CAMERA_DEVICE" ]; then
+    # Get PIDs using the camera device, suppress errors, and check if any output exists.
+    pids=$(fuser "$CAMERA_DEVICE" 2>/dev/null | xargs -r)
+    if [ -n "$pids" ]; then
+        camera_active=true
+        # Get process names for the tooltip
+        procs=$(ps -p "$pids" -o comm= 2>/dev/null | tr '\n' ', ' | sed 's/, $//')
+        if [ -n "$procs" ]; then
+            camera_tooltip="Camera in use by: $procs"
+        else
+            camera_tooltip="Camera in use"
+        fi
+    fi
+fi
+
+# Check for microphone usage via sway-audio-idle-inhibit
+if command -v sway-audio-idle-inhibit >/dev/null 2>&1; then
+    # The tool prints "RUNNING" if any source (mic) is active.
+    if [ "$(sway-audio-idle-inhibit --dry-print-source 2>/dev/null)" = "RUNNING" ]; then
+        mic_active=true
+        mic_tooltip="Microphone is active"
+    fi
+fi
+
+# --- Build Output ---
+text=""
+tooltip=""
+
+if $camera_active && $mic_active; then
+    text="${CAMERA_ICON}${SEPARATOR}${MIC_ICON}"
+    tooltip="${camera_tooltip}\n${mic_tooltip}"
+elif $camera_active; then
+    text="${CAMERA_ICON}"
+    tooltip="${camera_tooltip}"
+elif $mic_active; then
+    text="${MIC_ICON}"
+    tooltip="${mic_tooltip}"
+else
+    text="${IDLE_ICON}"
+    tooltip="No privacy-sensitive devices are active."
+fi
+
+# Output JSON for Waybar
+# Use jq if available for proper escaping, otherwise a simple printf.
+if command -v jq >/dev/null 2>&1; then
+    jq -n \
+        --arg text "$text" \
+        --arg tooltip "$tooltip" \
+        '{text: $text, tooltip: $tooltip}'
+else
+    # Fallback if jq is not installed
+    printf '{"text":"%s","tooltip":"%s"}\n' "$text" "$tooltip"
+fi

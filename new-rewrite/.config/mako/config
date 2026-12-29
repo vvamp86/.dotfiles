@@ -1,0 +1,24 @@
+font=FiraCode Nerd Font 10
+
+width=250
+height=150
+anchor=bottom-right
+padding=3
+margin=3
+max-visible=5
+
+format=<b>%s</b>\n%b
+
+icon-path=/usr/share/icons/Gruvbox-Material-Dark
+max-icon-size=30
+layer=overlay
+
+border-size=3
+border-radius=0
+
+default-timeout=3000
+
+include=~/.config/mako/colors.conf
+
+[urgency=high]
+ignore-timeout=1

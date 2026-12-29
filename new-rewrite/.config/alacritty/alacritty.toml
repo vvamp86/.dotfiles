@@ -1,0 +1,20 @@
+[env]
+WINIT_X11_SCALE_FACTOR = "1.0"
+
+[window]
+decorations = "None"
+opacity = 0.8
+title = "Terminal"
+padding = {x = 0, y = 0}
+
+[font]
+normal = { family = "FiraCode Nerd Font", style = "Light" }
+
+[cursor]
+style = { shape = "Underline" , blinking = "Always" }
+vi_mode_style = { shape = "Block", blinking = "Always" }
+
+[general]
+import = ["~/.config/alacritty/colors.toml"]
+
+

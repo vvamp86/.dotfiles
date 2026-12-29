@@ -35,7 +35,11 @@ ui:
   border_urgent: red_bright
 
   window_focused: blue_soft
-  window_unfocused: blue_deep
+  window_unfocused: teal_deep
+  window_focused_background: teal_deep
+  window_focused_text: text_warm
+  window_unfocused_text: bg2
+  window_urgent_text: text_warm
   window_urgent: red_bright
 
   success: green
@@ -63,6 +67,10 @@ ui:
 ui_light:
   highlight_warm: yellow        # "soft" yellow is too pale behind light text
   hover_background: bg3
+  window_focused_background: bg4    # dark text needs pale title bars
+  window_unfocused: bg2
+  window_unfocused_text: text_muted
+  window_urgent_text: background
 
 alacritty:
   primary_foreground: text_soft
@@ -115,6 +123,21 @@ rofi:
   light_foreground: bg4
   border: border_subtle
   separator: background_alt
+
+# each line becomes "set $name #hex"
+sway:
+  focused_border: window_focused
+  focused_background: window_focused_background
+  focused_text: window_focused_text
+  focused_accent: brown              # indicator and child border
+  unfocused_background: window_unfocused   # also their border
+  unfocused_text: window_unfocused_text
+  unfocused_accent: background
+  inactive_accent: background_deep   # focused_inactive
+  urgent_background: window_urgent   # also the border
+  urgent_text: window_urgent_text
+  urgent_indicator: yellow_soft
+  desktop_background: text_warm
 
 swaylock:
   key_highlight: teal

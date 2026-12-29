@@ -25,6 +25,7 @@ APPS = {
     "flameshot": ("flameshot.ini.j2", "colors.ini"),
     "mako": ("mako.conf.j2", "colors.conf"),
     "rofi": ("rofi.rasi.j2", "colors.rasi"),
+    "sway": ("sway.conf.j2", "colors.conf"),
     "swaylock": ("swaylock.conf.j2", "colors.conf"),
     "tmux": ("tmux.conf.j2", "colors.conf"),
     "waybar": ("waybar.css.j2", "colors.css"),
