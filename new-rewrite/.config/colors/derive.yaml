@@ -1,0 +1,21 @@
+# neutrals: position on the line from bg (0) to fg (1)
+# variants: [lightness change, chroma multiplier]
+# extras: additional names, with the fallback used when a palette does not set them
+dark:
+  neutrals: {bg0: -0.13, bg1: 0, bg2: 0.06, bg3: 0.11, bg4: 0.22, bg5: 0.33,
+             gray0: 0.55, gray1: 0.67, fg0: 0.93, fg1: 1, fg2: 1.12}
+  variants:
+    bright: [0.1, 1.1]
+    soft: [0.1, 0.8]
+    dim: [-0.1, 0.8]
+    deep: [-0.2, 0.7]
+light:
+  neutrals: {bg0: -0.08, bg1: 0, bg2: 0.06, bg3: 0.11, bg4: 0.22, bg5: 0.33,
+             gray0: 0.55, gray1: 0.67, fg0: 0.93, fg1: 1, fg2: 1.1}
+  variants:
+    bright: [-0.05, 1.1]
+    soft: [0.07, 0.8]
+    dim: [-0.1, 0.8]
+    deep: [-0.2, 0.7]
+extras:
+  teal: blue_deep

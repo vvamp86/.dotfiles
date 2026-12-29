@@ -1,0 +1,198 @@
+# Change this one line to switch themes (a file name in palettes/).
+palette: gruvbox
+
+# Roles and apps only. No hex values here.
+
+ui:
+  background: bg1
+  background_deep: bg0
+  background_alt: bg2
+  background_selected: bg1
+  surface: bg3
+  surface_alt: bg4
+  surface_selected: bg5
+  selection: bg5
+
+  text: fg1
+  text_soft: fg0
+  text_warm: fg0
+  text_muted: gray1
+  text_dim: gray0
+  text_inverted: bg0
+
+  accent: orange_bright
+  accent_secondary: blue_soft
+  accent_muted: blue_deep
+
+  border: bg5
+  border_subtle: bg4
+  border_muted: bg4
+  border_active: yellow_bright
+  border_urgent: red_bright
+
+  window_focused: blue_soft
+  window_unfocused: blue_deep
+  window_urgent: red_bright
+
+  success: green
+  success_bright: green_bright
+  warning: yellow
+  warning_bright: yellow_bright
+  error: red
+  error_bright: red_bright
+  info: blue
+  info_bright: blue_bright
+  urgent: red_bright
+  positive: aqua
+  negative: red
+
+  notification: purple
+  notification_bright: purple_bright
+  notification_background: surface
+  notification_text: text
+  notification_low: info
+  notification_normal: accent
+  notification_critical: urgent
+
+
+alacritty:
+  primary_foreground: text_soft
+  primary_background: background_deep
+  normal:
+    black: bg0
+    red: red_bright
+    green: green_bright
+    yellow: yellow_soft
+    blue: blue_soft
+    magenta: purple_bright
+    cyan: aqua_bright
+    white: fg2
+
+btop:
+  highlight: red_soft
+  selected: yellow_soft
+  process_misc: green_soft
+  graph_muted: border
+  graph_green: aqua_soft
+  graph_aqua: blue_soft
+  graph_orange: orange_soft
+  graph_purple: purple_bright
+
+flameshot:
+  contrast_ui: text
+  draw: accent
+  ui: purple_bright
+  user_colors: [red, red_bright, orange_bright, yellow_bright, green_bright, aqua_bright, blue_bright, purple]
+
+mako:
+  background: text_warm
+  text: background
+  progress: blue_soft
+  border: background
+  urgent_border: red_soft
+
+rofi:
+  foreground: surface_alt
+  background: background_alt
+  selected_foreground: text_warm
+  selected_background: background_selected
+  urgent: red_soft
+  urgent_foreground: red_dim
+  urgent_selected: red_dim
+  active: aqua_soft
+  active_selected: red_soft
+  blue: blue_soft
+  light_background: text
+  light_foreground: bg4
+  border: border_subtle
+  separator: background_alt
+
+swaylock:
+  key_highlight: teal
+  backspace_highlight: error_bright
+  caps_lock_highlight: blue_soft
+  caps_lock_backspace_highlight: red_soft
+  inside: background
+  layout_background: background
+  layout_text: text
+  ring: text
+  ring_caps_lock: text_warm
+  ring_verified: success_bright
+  ring_wrong: error_bright
+  text: text
+
+tmux:
+  clock: accent
+  copy_mode: {foreground: text_inverted, background: info_bright}
+  pane_border: text
+  pane_active_border: success
+  status: {foreground: red}
+  status_right: {foreground: text_inverted, background: yellow}
+  window_current: {foreground: text_inverted, background: red}
+  window: {foreground: red, background: background_deep, name: text_soft, flags: yellow}
+  window_bell: {foreground: text_inverted, background: purple_bright}
+  message: {foreground: text_inverted, background: info}
+
+waybar:
+  background: background
+  foreground: text
+  workspaces:
+    foreground: text
+    hover: yellow_deep
+    focused_background: yellow_soft
+    focused_foreground: text_inverted
+    urgent: red_soft
+  network: {normal: orange_soft, disconnected: error, border: blue_dim}
+  audio: {normal: blue_soft, muted: red_soft}
+  cpu: green_bright
+  memory: purple_bright
+  memory_border: purple_bright
+  backlight: yellow_soft
+  disk: orange_bright
+  battery: aqua_soft
+  clock: green_soft
+  tray: text_warm
+  launcher: teal
+  media: aqua
+  taskbar:
+    foreground: text
+    border: text_dim
+    active: green_bright
+    hover: green_dim
+    urgent: urgent
+  power_profile: {saver: green_deep, balanced: yellow_bright, performance: red_bright}
+  powermenu: red
+  launchers:
+    terminal: blue_bright
+    browser: red_bright
+    files: purple_bright
+    mail: yellow_bright
+    text: blue
+    music: green_bright
+    notes: purple_dim
+
+zathura:
+  background: background_alt
+  foreground: text
+  notification:
+    background: background_alt
+    error: error_bright
+    warning: warning_bright
+    normal: success_bright
+  completion:
+    background: surface_alt
+    foreground: text
+    group_background: surface
+    group_foreground: text_dim
+    highlight_background: info_bright
+    highlight_foreground: surface_alt
+  index:
+    background: surface_alt
+    foreground: text
+    active_background: info_bright
+    active_foreground: surface_alt
+  inputbar: {background: background_alt, foreground: text}
+  statusbar: {background: surface_alt, foreground: text}
+  highlight: yellow_bright
+  highlight_active: accent
+  recolor: {light: background_alt, dark: text}
