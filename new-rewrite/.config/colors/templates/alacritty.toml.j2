@@ -1,0 +1,19 @@
+# {{ theme.palette }} ({{ theme.mode }})
+[colors.primary]
+background = "{{ app.primary_background }}"
+foreground = "{{ app.primary_foreground }}"
+
+[colors.normal]
+{% for name, value in app.normal.items() %}
+{{ name }} = "{{ value }}"
+{% endfor %}
+
+[colors.bright]
+black = "{{ colors.gray1 }}"
+red = "{{ colors.red_bright }}"
+green = "{{ colors.green_bright }}"
+yellow = "{{ colors.yellow_bright }}"
+blue = "{{ colors.blue_bright }}"
+magenta = "{{ colors.purple_bright }}"
+cyan = "{{ colors.aqua_bright }}"
+white = "{{ colors.fg2 }}"

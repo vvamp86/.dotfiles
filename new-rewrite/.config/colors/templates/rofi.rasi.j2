@@ -1,0 +1,6 @@
+/* {{ theme.palette }} ({{ theme.mode }}) */
+* {
+{% for name, value in app.items() %}
+    {{ "border-col" if name == "border" else name | replace("_", "-") }}: {{ value }};
+{% endfor %}
+}

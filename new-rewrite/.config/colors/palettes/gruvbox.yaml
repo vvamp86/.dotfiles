@@ -1,23 +1,18 @@
-# overrides: hand-picked colors the formula does not reproduce well.
-variant: dark
+# colors are used as-is in dark mode, and darkened as needed in light mode
+dark:
+  background: "#282828"
+  foreground: "#ebdbb2"
+light:   # delete this block to derive it from the dark background and foreground
+  background: "#ffefc6"
+  foreground: "#353535"
 colors:
-  bg: '#282828'
-  fg: '#ebdbb2'
-  red: '#cc241d'
-  orange: '#d65d0e'
-  yellow: '#d79921'
-  green: '#98971a'
-  aqua: '#689d6a'
-  blue: '#458588'
-  purple: '#b16286'
-
-overrides:
-  fg2: "#f9f5d7"
-  red_dim: '#ae5858'
-  blue_dim: '#5a8b8c'
-  blue_deep: '#0d3138'
-  yellow_soft: '#d8a657'
-  yellow_deep: '#473c29'
-  green_deep: '#407437'
-  teal: '#076678'
-
+  red: "#cc241d"
+  green: "#98971a"
+  yellow: "#d79921"
+  blue: "#458588"
+  purple: "#b16286"
+custom:
+  aqua: "#689d6a"
+  orange: "#d65d0e"
+  brown: "#8a5328"
+  teal: "#076678"

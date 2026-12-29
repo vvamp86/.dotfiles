@@ -1,0 +1,11 @@
+# {{ theme.palette }} ({{ theme.mode }})
+set -g clock-mode-colour "{{ app.clock }}"
+set -g mode-style "fg={{ app.copy_mode.foreground }},bg={{ app.copy_mode.background }}"
+set -g pane-border-style "fg={{ app.pane_border }}"
+set -g pane-active-border-style "fg={{ app.pane_active_border }}"
+set -g status-style "fg={{ app.status.foreground }},bg={{ app.window.background }}"
+set -g status-right-style "fg={{ app.status_right.foreground }},bg={{ app.status_right.background }}"
+set -g window-status-style "fg={{ app.window.foreground }},bg={{ app.window.background }}"
+set -g window-status-current-style "fg={{ app.window_current.foreground }},bg={{ app.window_current.background }}"
+set -g window-status-bell-style "fg={{ app.window_bell.foreground }},bg={{ app.window_bell.background }}"
+set -g message-style "fg={{ app.message.foreground }},bg={{ app.message.background }}"

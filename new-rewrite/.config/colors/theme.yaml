@@ -1,5 +1,6 @@
-# Change this one line to switch themes (a file name in palettes/).
+# Which file in palettes/, and which of its modes (dark or light).
 palette: gruvbox
+mode: dark
 
 # Roles and apps only. No hex values here.
 
@@ -7,7 +8,7 @@ ui:
   background: bg1
   background_deep: bg0
   background_alt: bg2
-  background_selected: bg1
+  background_selected: bg_select
   surface: bg3
   surface_alt: bg4
   surface_selected: bg5
@@ -19,13 +20,16 @@ ui:
   text_muted: gray1
   text_dim: gray0
   text_inverted: bg0
+  text_on_warm: text_inverted   # text on yellow backgrounds
+  highlight_warm: yellow_soft
+  hover_background: brown_deep
 
   accent: orange_bright
   accent_secondary: blue_soft
   accent_muted: blue_deep
 
   border: bg5
-  border_subtle: bg4
+  border_subtle: bg_subtle
   border_muted: bg4
   border_active: yellow_bright
   border_urgent: red_bright
@@ -54,6 +58,11 @@ ui:
   notification_normal: accent
   notification_critical: urgent
 
+
+# roles that differ in light mode
+ui_light:
+  highlight_warm: yellow        # "soft" yellow is too pale behind light text
+  hover_background: bg3
 
 alacritty:
   primary_foreground: text_soft
@@ -127,7 +136,7 @@ tmux:
   pane_border: text
   pane_active_border: success
   status: {foreground: red}
-  status_right: {foreground: text_inverted, background: yellow}
+  status_right: {foreground: text_on_warm, background: yellow}
   window_current: {foreground: text_inverted, background: red}
   window: {foreground: red, background: background_deep, name: text_soft, flags: yellow}
   window_bell: {foreground: text_inverted, background: purple_bright}
@@ -138,9 +147,9 @@ waybar:
   foreground: text
   workspaces:
     foreground: text
-    hover: yellow_deep
-    focused_background: yellow_soft
-    focused_foreground: text_inverted
+    hover: hover_background
+    focused_background: highlight_warm
+    focused_foreground: text_on_warm
     urgent: red_soft
   network: {normal: orange_soft, disconnected: error, border: blue_dim}
   audio: {normal: blue_soft, muted: red_soft}

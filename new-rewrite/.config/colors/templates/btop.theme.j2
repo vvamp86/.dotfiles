@@ -1,0 +1,16 @@
+# {{ theme.palette }} ({{ theme.mode }})
+{% set keys = {
+    "main_bg": ui.background, "main_fg": ui.text,
+    "title": ui.accent, "hi_fg": app.highlight,
+    "selected_bg": app.selected, "selected_fg": ui.text_inverted,
+    "inactive_fg": ui.text_muted, "proc_misc": app.process_misc,
+    "graph_text": app.graph_muted, "meter_bg": ui.surface,
+    "cpu_start": app.graph_green, "cpu_mid": app.graph_aqua, "cpu_end": app.graph_orange,
+    "used_start": app.graph_purple, "used_mid": app.graph_purple, "used_end": app.graph_purple,
+    "free_start": app.graph_green, "free_mid": app.graph_green, "free_end": app.graph_green,
+    "download_start": app.graph_aqua, "download_mid": app.graph_aqua, "download_end": app.graph_aqua,
+    "upload_start": app.graph_orange, "upload_mid": app.graph_orange, "upload_end": app.graph_orange,
+} %}
+{% for key, value in keys.items() %}
+theme[{{ key }}]="{{ value }}"
+{% endfor %}

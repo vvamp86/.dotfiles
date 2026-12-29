@@ -1,0 +1,30 @@
+# official @catppuccin/palette 1.8.0: dark = Mocha, light = Latte (aqua=sky, brown=maroon)
+dark:
+  background: "#1e1e2e"
+  foreground: "#cdd6f4"
+light:   # colors listed here replace the shared ones in light mode, exactly as written
+  background: "#eff1f5"
+  foreground: "#4c4f69"
+  red: "#d20f39"
+  green: "#40a02b"
+  yellow: "#df8e1d"
+  blue: "#1e66f5"
+  purple: "#8839ef"
+  aqua: "#04a5e5"
+  orange: "#fe640b"
+  brown: "#e64553"
+  teal: "#179299"
+  ui:
+    highlight_warm: yellow_soft
+    text_on_warm: fg2
+colors:
+  red: "#f38ba8"
+  green: "#a6e3a1"
+  yellow: "#f9e2af"
+  blue: "#89b4fa"
+  purple: "#cba6f7"
+custom:
+  aqua: "#89dceb"
+  orange: "#fab387"
+  brown: "#eba0ac"
+  teal: "#94e2d5"

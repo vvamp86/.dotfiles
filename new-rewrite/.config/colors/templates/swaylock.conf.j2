@@ -1,0 +1,19 @@
+# {{ theme.palette }} ({{ theme.mode }})
+{% set keys = {
+    "color": app.inside,
+    "key-hl-color": app.key_highlight,
+    "bs-hl-color": app.backspace_highlight,
+    "caps-lock-key-hl-color": app.caps_lock_highlight,
+    "caps-lock-bs-hl-color": app.caps_lock_backspace_highlight,
+    "layout-bg-color": app.layout_background,
+    "layout-text-color": app.layout_text,
+} %}
+{# ring, inside, line and text each have one color per lock state #}
+{% for state, ring in [("", app.ring), ("-clear", app.ring), ("-caps-lock", app.ring_caps_lock),
+                       ("-ver", app.ring_verified), ("-wrong", app.ring_wrong)] %}
+{% set _ = keys.update({"ring" ~ state ~ "-color": ring, "inside" ~ state ~ "-color": app.inside,
+                        "line" ~ state ~ "-color": app.inside, "text" ~ state ~ "-color": app.text}) %}
+{% endfor %}
+{% for key, value in keys.items() %}
+{{ key }}={{ value[1:] }}
+{% endfor %}

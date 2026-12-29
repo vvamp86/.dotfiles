@@ -1,0 +1,35 @@
+# {{ theme.palette }} ({{ theme.mode }})
+
+set default-bg "{{ app.background }}"
+set default-fg "{{ app.foreground }}"
+
+set notification-bg "{{ app.notification.background }}"
+set notification-error-bg "{{ app.notification.background }}"
+set notification-warning-bg "{{ app.notification.background }}"
+set notification-fg "{{ app.notification.normal }}"
+set notification-error-fg "{{ app.notification.error }}"
+set notification-warning-fg "{{ app.notification.warning }}"
+
+set completion-bg "{{ app.completion.background }}"
+set completion-fg "{{ app.completion.foreground }}"
+set completion-group-bg "{{ app.completion.group_background }}"
+set completion-group-fg "{{ app.completion.group_foreground }}"
+set completion-highlight-bg "{{ app.completion.highlight_background }}"
+set completion-highlight-fg "{{ app.completion.highlight_foreground }}"
+
+set index-bg "{{ app.index.background }}"
+set index-fg "{{ app.index.foreground }}"
+set index-active-bg "{{ app.index.active_background }}"
+set index-active-fg "{{ app.index.active_foreground }}"
+
+set inputbar-bg "{{ app.inputbar.background }}"
+set inputbar-fg "{{ app.inputbar.foreground }}"
+
+set statusbar-bg "{{ app.statusbar.background }}"
+set statusbar-fg "{{ app.statusbar.foreground }}"
+
+set highlight-color "{{ app.highlight | rgba(0.5) }}"
+set highlight-active-color "{{ app.highlight_active | rgba(0.5) }}"
+
+set recolor-lightcolor "{{ app.recolor.light }}"
+set recolor-darkcolor "{{ app.recolor.dark }}"
