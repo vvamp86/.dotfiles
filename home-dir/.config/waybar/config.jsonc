@@ -8,6 +8,7 @@
 /*  "custom/timeshift",  */
 /*  "custom/health",     */
     "clock",
+/*  "custom/privacy", */
     "sway/workspaces",
     "sway/mode"
 /*  "sway/window",  */
@@ -38,6 +39,15 @@
 /*  "custom/updates", */
     "custom/powermenu"
   ],
+
+  "custom/privacy": {
+    "exec": "~/.config/waybar/custom_modules/privacy-widget",
+    "return-type": "json",
+    "interval": 2,
+    "format": "{text}",
+    "tooltip": true,
+    "escape": false
+  },
 
   // Screen Brightness
   "backlight": {
