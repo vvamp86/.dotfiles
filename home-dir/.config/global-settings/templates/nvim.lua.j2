@@ -1,8 +1,25 @@
+-- Generated from {{ theme.palette }} ({{ theme.mode }}). Do not edit;
+-- change templates/nvim.lua.j2 in the colors repo instead.
 return {
   'sainnhe/gruvbox-material',
   lazy = false,
   priority = 1000,
   config = function()
+    vim.o.background = '{{ theme.mode }}'
+    vim.g.gruvbox_material_colors_override = {
+{% for name, color in app.items() %}
+    {{ name }} = { "{{ color }}", "NONE" },
+{% endfor %}
+    -- tinted backgrounds for selections and diffs
+{% for hue in ["red", "yellow", "green", "blue", "purple"] %}
+    bg_visual_{{ hue }} = { "{{ app.bg0 | mix(app[hue], 0.22) }}", "NONE" },
+{% endfor %}
+{% for hue in ["red", "green", "blue"] %}
+    bg_diff_{{ hue }} = { "{{ app.bg0 | mix(app[hue], 0.16) }}", "NONE" },
+{% endfor %}
+    }
+
+    vim.o.termguicolors = true
     vim.g.gruvbox_material_background = 'hard'
     vim.g.gruvbox_material_foreground = 'original'
     vim.g.gruvbox_material_enable_italic = true

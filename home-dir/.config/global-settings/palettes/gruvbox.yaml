@@ -3,7 +3,7 @@ dark:
   background: "#282828"
   foreground: "#ebdbb2"
 light:   # delete this block to derive it from the dark background and foreground
-  background: "#ffefc6"
+  background: "#f2e5bc"
   foreground: "#353535"
 colors:
   red: "#cc241d"

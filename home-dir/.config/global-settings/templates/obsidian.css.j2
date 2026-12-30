@@ -1,0 +1,18 @@
+/* {{ theme.palette }} ({{ theme.mode }}) for the Minimal theme. Generated; do not edit. */
+/* The doubled classes outrank Minimal's own color schemes. */
+body.theme-dark.theme-dark,
+body.theme-light.theme-light {
+{% for name, color in app.items() if name != "accent" %}
+    --{{ name }}: {{ color }};
+{% endfor %}
+{% for name, color in app.items() if name.startswith("color-") %}
+    --{{ name }}-rgb: {{ color | rgb }};
+{% endfor %}
+{% set h, s, l = app.accent | hsl %}
+    --accent-h: {{ h }};
+    --accent-s: {{ s }}%;
+    --accent-l: {{ l }}%;
+    --hl1: {{ app.tx3 | rgba(0.3) }};
+    --hl2: {{ app["color-yellow"] | rgba(0.4) }};
+    --font-monospace-theme: "{{ font }}";
+}

@@ -1,0 +1,49 @@
+/**
+ * @name global
+ * @description Generated from {{ theme.palette }} ({{ theme.mode }}). Do not edit.
+ */
+body,
+.theme-dark:not(.custom-user-profile-theme),
+.theme-light:not(.custom-user-profile-theme) {
+{% set map = {
+  "background": ["background-base-lower", "background-base-low", "chat-background-default",
+                 "modal-background", "modal-footer-background", "home-background"],
+  "sidebar": ["background-base-lowest", "background-secondary-alt", "app-frame-background",
+              "background-code"],
+  "surface": ["background-surface-high", "background-surface-higher", "background-surface-highest",
+              "card-background-default", "input-background-default", "channeltextarea-background",
+              "control-secondary-background-default"],
+  "hover": ["background-mod-subtle", "background-mod-muted", "background-mod-normal",
+            "interactive-background-hover",
+            "message-background-hover", "control-secondary-background-hover"],
+  "selected": ["background-mod-strong", "interactive-background-selected",
+               "interactive-background-active"],
+  "text": ["text-default", "text-primary", "header-primary", "text-strong", "input-text-default",
+           "interactive-text-hover", "interactive-text-active", "interactive-icon-hover",
+           "interactive-icon-active", "control-secondary-text-default"],
+  "text_muted": ["text-muted", "text-subtle", "header-secondary", "channels-default",
+                 "channel-icon", "interactive-text-default", "interactive-icon-default",
+                 "icon-default", "icon-muted", "chat-text-muted", "input-placeholder-text-default"],
+  "border": ["border-subtle", "border-muted", "border-normal", "border-strong",
+             "app-frame-border", "input-border-default"],
+  "accent": ["background-brand", "brand-500", "control-primary-background-default",
+             "control-primary-background-hover", "control-primary-background-active",
+             "control-brand-foreground", "badge-background-default", "input-border-active"],
+  "accent_text": ["control-primary-text-default", "control-primary-text-hover",
+                  "control-primary-text-active", "badge-text-default"],
+  "link": ["text-link", "mention-foreground"],
+  "success": ["text-feedback-positive", "icon-feedback-positive", "status-positive",
+              "icon-status-online"],
+  "warning": ["text-feedback-warning", "icon-feedback-warning", "status-warning",
+              "icon-status-idle"],
+  "error": ["text-feedback-critical", "icon-feedback-critical", "status-danger",
+            "icon-status-dnd", "badge-notification-background"],
+} %}
+{# these sit on top of images and GIFs, so they must stay see-through #}
+{% set alpha = {"hover": 0.16, "selected": 0.28} %}
+{% for role, names in map.items() %}
+{% for name in names %}
+    --{{ name }}: {{ app[role] | rgba(alpha[role]) if role in alpha else app[role] }};
+{% endfor %}
+{% endfor %}
+}

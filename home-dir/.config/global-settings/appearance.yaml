@@ -21,3 +21,6 @@ icons:
 gtk_theme:                        # both come with the adw-gtk-theme package
   dark: adw-gtk3-dark
   light: adw-gtk3
+
+obsidian_vaults:                  # apply.sh links the snippet into each one
+  # - ~/Documents/Notes

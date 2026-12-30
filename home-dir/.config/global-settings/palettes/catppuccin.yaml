@@ -3,7 +3,7 @@ dark:
   background: "#1e1e2e"
   foreground: "#cdd6f4"
 light:   # colors listed here replace the shared ones in light mode, exactly as written
-  background: "#eff1f5"
+  background: "#e6e9ef"
   foreground: "#4c4f69"
   red: "#d20f39"
   green: "#40a02b"

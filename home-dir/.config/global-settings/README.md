@@ -45,6 +45,9 @@ Outputs are in `generated/current/APP/`. Link or copy each file to the path show
 | flameshot | nowhere: no includes | copy the four keys into `flameshot.ini` under `[General]` |
 | gtk 3 and 4 | `~/.config/gtk-{3.0,4.0}/global.css` | `@import "global.css";` in each `gtk.css`; GTK 3 also needs the `adw-gtk3` theme |
 | qt 5 and 6 | `~/.config/qt{5,6}ct/colors/global.conf` | pick `global` in `qt5ct` / `qt6ct`; set `QT_QPA_PLATFORMTHEME=qt5ct` |
+| vesktop | `~/.config/vesktop/themes/global.theme.css` | enable `global` once in Settings, Themes |
+| neovim | `~/.config/nvim/lua/appearance/global.lua` | a colorscheme with no plugin; remove your old theme spec |
+| obsidian (Minimal) | `<vault>/.obsidian/snippets/global.css` | list vaults in `appearance.yaml`; enable the `global` snippet |
 | mako | `~/.config/mako/global.conf` | last line of `config`: `include=~/.config/mako/global.conf` |
 | rofi | `~/.config/rofi/global.rasi` | `@import "global.rasi"` at the top of your theme (see `examples/theme.rasi`) |
 | sway | `~/.config/sway/global.conf` | `include` it in `sway/config` above the `client.*` rules (see `examples/sway.config`) |

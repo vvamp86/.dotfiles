@@ -11,6 +11,7 @@ Templates in templates/ receive:
 The "rgba" filter adds transparency: {{ color | rgba(0.5) }}.
 """
 import argparse
+import colorsys
 import sys
 from pathlib import Path
 
@@ -18,6 +19,7 @@ import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, TemplateError
 
 from generate import MODES, ROOT, load_theme
+from oklch import mix
 
 # app: (template, output file)
 APPS = {
@@ -26,11 +28,14 @@ APPS = {
     "flameshot": ("flameshot.ini.j2", "global.ini"),
     "gtk": ("gtk.css.j2", "global.css"),
     "mako": ("mako.conf.j2", "global.conf"),
+    "obsidian": ("obsidian.css.j2", "global.css"),
     "qt": ("qt.conf.j2", "global.conf"),
+    "nvim": ("nvim.lua.j2", "global.lua"),
     "rofi": ("rofi.rasi.j2", "global.rasi"),
     "sway": ("sway.conf.j2", "global.conf"),
     "swaylock": ("swaylock.conf.j2", "global.conf"),
     "tmux": ("tmux.conf.j2", "global.conf"),
+    "vesktop": ("vesktop.css.j2", "global.theme.css"),
     "waybar": ("waybar.css.j2", "global.css"),
     "zathura": ("zathura.conf.j2", "global"),
 }
@@ -42,11 +47,25 @@ def rgba(color, alpha):
     return f"rgba({r},{g},{b},{alpha})"
 
 
+def rgb(color):
+    """'#rrggbb' as 'r, g, b'."""
+    return ", ".join(str(int(color[i:i + 2], 16)) for i in (1, 3, 5))
+
+
+def hsl(color):
+    """'#rrggbb' as (hue in degrees, saturation %, lightness %)."""
+    h, l, s = colorsys.rgb_to_hls(*(int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)))
+    return round(h * 360), round(s * 100), round(l * 100)
+
+
 def render(theme, apps):
     """Return {relative output path: text}. Nothing is written here."""
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), undefined=StrictUndefined,
                       trim_blocks=True, lstrip_blocks=True, keep_trailing_newline=True)
     env.filters["rgba"] = rgba
+    env.filters["mix"] = mix
+    env.filters["rgb"] = rgb
+    env.filters["hsl"] = hsl
     outputs = {}
     for app in apps:
         if app not in theme:

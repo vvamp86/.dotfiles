@@ -199,6 +199,78 @@ qt:
   shadow: background_deep
   disabled_text: text_dim
 
+# Discord (Vesktop) roles
+vesktop:
+  background: background
+  sidebar: background_alt
+  surface: surface
+  hover: text_muted            # hover and selected are drawn translucent
+  selected: text_muted
+  text: text
+  text_muted: text_muted
+  border: surface_alt
+  accent: accent
+  accent_text: text_inverted
+  link: info_bright
+  success: success_bright
+  warning: warning_bright
+  error: error_bright
+
+# Neovim colorscheme
+nvim:
+  bg_dim: background
+  bg0: background_deep          # matches the alacritty background
+  bg1: background
+  bg2: background
+  bg3: surface
+  bg4: surface
+  bg5: surface_alt
+  bg_statusline1: background
+  bg_statusline2: background_alt
+  bg_statusline3: surface_alt
+  bg_current_word: background_alt
+  fg0: text
+  fg1: text_soft
+  grey0: text_dim
+  grey1: text_muted
+  grey2: text_muted
+  red: red_bright
+  orange: orange_bright
+  yellow: yellow_soft
+  green: green_bright
+  aqua: aqua_bright
+  blue: blue_soft
+  purple: purple_bright
+  bg_red: red_bright
+  bg_green: green_bright
+  bg_yellow: yellow_soft
+
+# Obsidian: overrides the Minimal theme's color variables
+obsidian:
+  accent: accent
+  bg1: background             # notes
+  bg2: background_alt         # sidebars
+  bg3: surface                # hover and active items
+  ui1: surface                # borders, faint to strong
+  ui2: surface_alt
+  ui3: surface_selected
+  tx1: text
+  tx2: text_muted
+  tx3: text_dim
+  tx4: text_muted
+  ax1: accent
+  ax2: orange_soft
+  ax3: accent
+  sp1: text_inverted          # text on accent buttons
+  color-red: red_bright
+  color-orange: orange_bright
+  color-yellow: yellow_soft
+  color-green: green_bright
+  color-cyan: aqua_bright
+  color-blue: blue_soft
+  color-purple: purple_bright
+  color-pink: purple_soft
+
 swaylock:
   key_highlight: teal
   backspace_highlight: error_bright
