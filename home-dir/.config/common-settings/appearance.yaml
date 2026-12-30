@@ -1,0 +1,18 @@
+# Fonts and icons. Colors live in palettes/ and theme.yaml.
+
+font:
+  family: FiraCode Nerd Font
+  size: 12              # used by any app not listed under sizes
+  sizes:                # waybar is in px, the rest in points or app units
+    alacritty: 11
+    mako: 10
+    rofi: 12
+    swaylock: 24
+    sway: 10
+    waybar: 12
+    zathura: 11
+
+icons:
+  directory: /usr/share/icons     # where mako looks; home-manager: ~/.nix-profile/share/icons
+  dark: Gruvbox-Material-Dark
+  light: Gruvbox-Material-Dark    # change if you have a light icon theme installed

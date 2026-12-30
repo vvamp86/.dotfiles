@@ -20,6 +20,12 @@ The individual scripts:
     python3 compare.py gruvbox gruvbox:light           # what differs
     python3 compare.py --save before                   # then: compare.py before gruvbox
 
+## Fonts and icons
+
+Set them in `appearance.yaml`, then run `./apply.sh`. Remove the matching font and icon
+lines from your own app configs, or they may override the generated ones. tmux, btop and
+flameshot get colors only. GTK apps (including the Waybar tray) follow your GTK icon theme.
+
 ## Hook up the apps
 
 Outputs are in `generated/current/APP/`. Link or copy each file to the path shown, then reference it.

@@ -1,0 +1,36 @@
+/* {{ theme.palette }} ({{ theme.mode }}). Layout lives in your own theme. */
+configuration {
+    icon-theme: "{{ icons.theme }}";
+}
+* {
+    font:                        "{{ font }} {{ font_size }}";
+    background:                  {{ app.background }}e0;
+    foreground:                  {{ app.foreground }};
+    border-color:                {{ app.border }};
+    separatorcolor:              {{ app.separator }}03;
+    red:                         {{ app.urgent }};
+    blue:                        {{ app.blue }};
+    lightbg:                     {{ app.light_background }};
+    lightfg:                     {{ app.light_foreground }};
+
+    normal-foreground:           @foreground;
+    normal-background:           {{ app.background }}03;
+    urgent-foreground:           {{ app.urgent_foreground }};
+    urgent-background:           {{ app.background }}26;
+    active-foreground:           {{ app.active }};
+    active-background:           {{ ui.background_deep }}2b;
+
+    selected-normal-foreground:  {{ app.selected_foreground }};
+    selected-normal-background:  {{ app.selected_background }};
+    selected-urgent-foreground:  {{ colors.fg2 }};
+    selected-urgent-background:  {{ app.urgent_selected }};
+    selected-active-foreground:  {{ app.active_selected }};
+    selected-active-background:  {{ app.light_foreground }};
+
+    alternate-normal-foreground: @foreground;
+    alternate-normal-background: {{ app.background }}03;
+    alternate-urgent-foreground: @urgent-foreground;
+    alternate-urgent-background: {{ ui.background }}e6;
+    alternate-active-foreground: @active-foreground;
+    alternate-active-background: {{ app.background }}e0;
+}

@@ -1,0 +1,22 @@
+# {{ theme.palette }} ({{ theme.mode }})
+{% set clear, solid, soft = "00000000", "ff", "cc" %}
+key-hl-color={{ app.key_highlight[1:] }}{{ soft }}
+bs-hl-color={{ app.backspace_highlight[1:] }}{{ soft }}
+caps-lock-key-hl-color={{ app.caps_lock_highlight[1:] }}{{ soft }}
+caps-lock-bs-hl-color={{ app.caps_lock_backspace_highlight[1:] }}{{ soft }}
+
+layout-bg-color={{ app.layout_background[1:] }}{{ solid }}
+layout-text-color={{ app.layout_text[1:] }}{{ solid }}
+
+line-color={{ clear }}
+separator-color={{ clear }}
+
+{% for state, ring in [("", app.ring), ("-clear", app.ring), ("-caps-lock", app.ring_caps_lock),
+                       ("-ver", app.ring_verified), ("-wrong", app.ring_wrong)] %}
+inside{{ state }}-color={{ app.inside[1:] }}{{ solid }}
+ring{{ state }}-color={{ ring[1:] }}{{ soft }}
+text{{ state }}-color={{ app.text[1:] }}{{ solid }}
+{% endfor %}
+
+font={{ font }}
+font-size={{ font_size }}

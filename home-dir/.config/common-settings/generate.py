@@ -14,7 +14,7 @@ from oklch import mix, readable, set_lightness, shade
 ROOT = Path(__file__).resolve().parent
 MODES = ("dark", "light")
 CORE_HUES = {"red", "green", "yellow", "blue", "purple"}
-META_KEYS = ("palette", "mode", "colors", "base")  # everything else is a setting
+META_KEYS = ("palette", "mode", "colors", "base", "appearance")  # everything else is a setting
 
 # base00-base1F, in order
 BASE = """background background_alt surface surface_selected text_muted text_soft text fg2
@@ -107,6 +107,18 @@ def _resolver(colors, ui, theme_name):
     return look
 
 
+def load_appearance(mode, path="appearance.yaml"):
+    """Fonts and icons: plain values, never resolved as color names."""
+    spec = read(path)
+    try:
+        font, icons = spec["font"], spec["icons"]
+        return {"font": {"family": font["family"], "size": font["size"],
+                         "sizes": font.get("sizes") or {}},
+                "icons": {"directory": icons["directory"].rstrip("/"), "theme": icons[mode]}}
+    except KeyError as missing:
+        raise ValueError(f"{path} is missing {missing}") from None
+
+
 def load_theme(path="theme.yaml", palette=None, mode=None):
     theme = read(path)
     default_palette, default_mode = theme.pop("palette"), theme.pop("mode", "dark")
@@ -131,6 +143,7 @@ def load_theme(path="theme.yaml", palette=None, mode=None):
         return look(node, where)
 
     return {"palette": palette, "mode": mode, "colors": colors, **walk(theme),
+            "appearance": load_appearance(mode),
             "base": {f"base{i:02X}": look(name, "base") for i, name in enumerate(BASE)}}
 
 

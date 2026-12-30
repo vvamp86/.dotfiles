@@ -6,6 +6,7 @@ Templates in templates/ receive:
   colors  generated colors
   ui      resolved UI roles
   app     resolved settings for this application
+  font, font_size, icons   from appearance.yaml
 
 The "rgba" filter adds transparency: {{ color | rgba(0.5) }}.
 """
@@ -49,13 +50,16 @@ def render(theme, apps):
         if app not in theme:
             raise ValueError(f"theme.yaml has no {app!r} section")
         template, filename = APPS[app]
+        font = theme["appearance"]["font"]
         outputs[Path(app, filename)] = env.get_template(template).render(
-            theme=theme, colors=theme["colors"], ui=theme["ui"], app=theme[app])
+            theme=theme, colors=theme["colors"], ui=theme["ui"], app=theme[app],
+            font=font["family"], font_size=font["sizes"].get(app, font["size"]),
+            icons=theme["appearance"]["icons"])
     return outputs
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Generate application color fragments.")
+    parser = argparse.ArgumentParser(description="Generate application theme fragments.")
     parser.add_argument("--palette", help="file name in palettes/ (default: theme.yaml)")
     parser.add_argument("--mode", choices=MODES, help="default: theme.yaml")
     parser.add_argument("--app", choices=APPS, action="append",
