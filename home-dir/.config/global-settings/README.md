@@ -33,16 +33,16 @@ Outputs are in `generated/current/APP/`. Link or copy each file to the path show
 
 | App | File goes to | Then |
 |---|---|---|
-| alacritty | `~/.config/alacritty/colors.toml` | under `[general]`: `import = ["~/.config/alacritty/colors.toml"]` |
-| btop | `~/.config/btop/themes/colors.theme` | `color_theme = "colors"` in `btop.conf` |
+| alacritty | `~/.config/alacritty/global.toml` | under `[general]`: `import = ["~/.config/alacritty/global.toml"]` |
+| btop | `~/.config/btop/themes/global.theme` | `color_theme = "global"` in `btop.conf` |
 | flameshot | nowhere: no includes | copy the four keys into `flameshot.ini` under `[General]` |
-| mako | `~/.config/mako/colors.conf` | last line of `config`: `include=~/.config/mako/colors.conf` |
-| rofi | `~/.config/rofi/colors.rasi` | `@import "colors.rasi"` at the top of your theme (see `examples/theme.rasi`) |
-| sway | `~/.config/sway/colors.conf` | `include` it in `sway/config` above the `client.*` rules (see `examples/sway.config`) |
-| swaylock | `~/.config/swaylock/colors.conf` | lock with `lock.sh`; keep other options in your own `swaylock/config` (see `examples/`) |
-| tmux | `~/.config/tmux/colors.conf` | `source-file ~/.config/tmux/colors.conf` |
-| waybar | `~/.config/waybar/colors.css` | `@import "colors.css";` at the top of `style.css` |
-| zathura | `~/.config/zathura/colors` | `include colors` in `zathurarc` |
+| mako | `~/.config/mako/global.conf` | last line of `config`: `include=~/.config/mako/global.conf` |
+| rofi | `~/.config/rofi/global.rasi` | `@import "global.rasi"` at the top of your theme (see `examples/theme.rasi`) |
+| sway | `~/.config/sway/global.conf` | `include` it in `sway/config` above the `client.*` rules (see `examples/sway.config`) |
+| swaylock | `~/.config/swaylock/global.conf` | lock with `lock.sh`; keep other options in your own `swaylock/config` (see `examples/`) |
+| tmux | `~/.config/tmux/global.conf` | `source-file ~/.config/tmux/global.conf` |
+| waybar | `~/.config/waybar/global.css` | `@import "global.css";` at the top of `style.css` |
+| zathura | `~/.config/zathura/global` | `include global` in `zathurarc` |
 
 ## Edit
 

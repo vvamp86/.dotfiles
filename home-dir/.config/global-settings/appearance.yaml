@@ -1,7 +1,7 @@
 # Fonts and icons. Colors live in palettes/ and theme.yaml.
 
 font:
-  family: FiraCode Nerd Font
+  family: FiraCode Mono Nerd Font # alt is JetBrainsMono
   size: 12              # used by any app not listed under sizes
   sizes:                # waybar is in px, the rest in points or app units
     alacritty: 11
@@ -10,7 +10,7 @@ font:
     swaylock: 24
     sway: 10
     waybar: 12
-    zathura: 11
+    zathura: 12
 
 icons:
   directory: /usr/share/icons     # where mako looks; home-manager: ~/.nix-profile/share/icons

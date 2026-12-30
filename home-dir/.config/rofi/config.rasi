@@ -1,4 +1,4 @@
-@import "colors.rasi"
+@import "global.rasi"
 
 * {
     spacing:          2;

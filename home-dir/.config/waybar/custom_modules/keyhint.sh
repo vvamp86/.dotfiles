@@ -1,7 +1,6 @@
 #!/bin/bash
 
 # Set the font
-font="FiraCodeMono"
 
 cheat=(
     --title="EndeavourOS Sway keybindings:"

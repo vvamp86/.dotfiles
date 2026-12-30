@@ -1,4 +1,4 @@
-@import "colors.css";
+@import "global.css";
 
 * {
   padding: 0;
@@ -45,8 +45,6 @@ window#waybar.hidden {
 #mode,
 #custom-ppd-status,
 #custom-powermenu {
-  font-family: FiraCode Nerd Font;
-  font-size: 12px;
   color: @background;
   margin-right: 6px;
   margin-left: 6px;

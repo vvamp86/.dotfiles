@@ -21,16 +21,16 @@ from generate import MODES, ROOT, load_theme
 
 # app: (template, output file)
 APPS = {
-    "alacritty": ("alacritty.toml.j2", "colors.toml"),
-    "btop": ("btop.theme.j2", "colors.theme"),
-    "flameshot": ("flameshot.ini.j2", "colors.ini"),
-    "mako": ("mako.conf.j2", "colors.conf"),
-    "rofi": ("rofi.rasi.j2", "colors.rasi"),
-    "sway": ("sway.conf.j2", "colors.conf"),
-    "swaylock": ("swaylock.conf.j2", "colors.conf"),
-    "tmux": ("tmux.conf.j2", "colors.conf"),
-    "waybar": ("waybar.css.j2", "colors.css"),
-    "zathura": ("zathura.conf.j2", "colors"),
+    "alacritty": ("alacritty.toml.j2", "global.toml"),
+    "btop": ("btop.theme.j2", "global.theme"),
+    "flameshot": ("flameshot.ini.j2", "global.ini"),
+    "mako": ("mako.conf.j2", "global.conf"),
+    "rofi": ("rofi.rasi.j2", "global.rasi"),
+    "sway": ("sway.conf.j2", "global.conf"),
+    "swaylock": ("swaylock.conf.j2", "global.conf"),
+    "tmux": ("tmux.conf.j2", "global.conf"),
+    "waybar": ("waybar.css.j2", "global.css"),
+    "zathura": ("zathura.conf.j2", "global"),
 }
 
 
