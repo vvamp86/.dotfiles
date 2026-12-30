@@ -114,6 +114,7 @@ def load_appearance(mode, path="appearance.yaml"):
         font, icons = spec["font"], spec["icons"]
         return {"font": {"family": font["family"], "size": font["size"],
                          "sizes": font.get("sizes") or {}},
+                "gtk_theme": spec["gtk_theme"][mode],
                 "icons": {"directory": icons["directory"].rstrip("/"), "theme": icons[mode]}}
     except KeyError as missing:
         raise ValueError(f"{path} is missing {missing}") from None

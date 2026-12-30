@@ -1,0 +1,14 @@
+# {{ theme.palette }} ({{ theme.mode }}). Generated; do not edit.
+{# QPalette::ColorRole order. qt6ct fills in the newer Accent role from highlight. #}
+{% set order = ["window_text", "button", "light", "midlight", "dark", "mid", "text", "bright_text",
+                "button_text", "base", "window", "shadow", "highlight", "highlighted_text", "link",
+                "link_visited", "alternate_base", "window", "tooltip_base", "tooltip_text",
+                "placeholder_text"] %}
+{% set dimmed = {"window_text": app.disabled_text, "text": app.disabled_text,
+                 "button_text": app.disabled_text, "highlight": app.button,
+                 "highlighted_text": app.disabled_text} %}
+{% macro row(replace={}) %}{% for role in order %}#ff{{ replace.get(role, app[role])[1:] }}{% if not loop.last %}, {% endif %}{% endfor %}{% endmacro %}
+[ColorScheme]
+active_colors={{ row() }}
+disabled_colors={{ row(dimmed) }}
+inactive_colors={{ row() }}

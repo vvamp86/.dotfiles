@@ -139,6 +139,66 @@ sway:
   urgent_indicator: yellow_soft
   desktop_background: text_warm
 
+# GTK named colors, used by libadwaita and the adw-gtk3 theme
+gtk:
+  window_bg_color: background
+  window_fg_color: text
+  view_bg_color: background_deep
+  view_fg_color: text
+  headerbar_bg_color: background_alt
+  headerbar_fg_color: text
+  headerbar_backdrop_color: background
+  sidebar_bg_color: background_alt
+  sidebar_fg_color: text
+  sidebar_backdrop_color: background
+  secondary_sidebar_bg_color: background_alt
+  secondary_sidebar_fg_color: text
+  card_bg_color: surface
+  card_fg_color: text
+  dialog_bg_color: background_alt
+  dialog_fg_color: text
+  popover_bg_color: background_alt
+  popover_fg_color: text
+  accent_color: accent
+  accent_bg_color: accent
+  accent_fg_color: text_inverted
+  destructive_color: error_bright
+  destructive_bg_color: error_bright
+  destructive_fg_color: text_inverted
+  success_color: success_bright
+  success_bg_color: success_bright
+  success_fg_color: text_inverted
+  warning_color: warning_bright
+  warning_bg_color: warning_bright
+  warning_fg_color: text_inverted
+  error_color: error_bright
+  error_bg_color: error_bright
+  error_fg_color: text_inverted
+
+# Qt palette roles for qt5ct and qt6ct
+qt:
+  window: background
+  window_text: text
+  base: background_deep
+  alternate_base: background_alt
+  text: text
+  button: surface
+  button_text: text
+  bright_text: error_bright
+  highlight: accent
+  highlighted_text: text_inverted
+  link: info_bright
+  link_visited: notification_bright
+  tooltip_base: background_alt
+  tooltip_text: text
+  placeholder_text: text_muted
+  light: surface_selected     # these five shade 3D edges and borders
+  midlight: surface_alt
+  mid: background_alt
+  dark: background_deep
+  shadow: background_deep
+  disabled_text: text_dim
+
 swaylock:
   key_highlight: teal
   backspace_highlight: error_bright

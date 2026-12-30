@@ -26,6 +26,13 @@ Set them in `appearance.yaml`, then run `./apply.sh`. Remove the matching font a
 lines from your own app configs, or they may override the generated ones. tmux, btop and
 flameshot get colors only. GTK apps (including the Waybar tray) follow your GTK icon theme.
 
+## GTK settings
+
+`apply.sh` runs `gtk_settings.py`, which sets the theme, icons, font and light/dark
+preference from `appearance.yaml` in both `settings.ini` files and through `gsettings`.
+Other keys, such as the cursor theme, are left as they are. It also adds
+`@import "global.css";` to each `gtk.css`, and warns about `GTK_THEME` or a missing theme.
+
 ## Hook up the apps
 
 Outputs are in `generated/current/APP/`. Link or copy each file to the path shown, then reference it.
@@ -36,6 +43,8 @@ Outputs are in `generated/current/APP/`. Link or copy each file to the path show
 | alacritty | `~/.config/alacritty/global.toml` | under `[general]`: `import = ["~/.config/alacritty/global.toml"]` |
 | btop | `~/.config/btop/themes/global.theme` | `color_theme = "global"` in `btop.conf` |
 | flameshot | nowhere: no includes | copy the four keys into `flameshot.ini` under `[General]` |
+| gtk 3 and 4 | `~/.config/gtk-{3.0,4.0}/global.css` | `@import "global.css";` in each `gtk.css`; GTK 3 also needs the `adw-gtk3` theme |
+| qt 5 and 6 | `~/.config/qt{5,6}ct/colors/global.conf` | pick `global` in `qt5ct` / `qt6ct`; set `QT_QPA_PLATFORMTHEME=qt5ct` |
 | mako | `~/.config/mako/global.conf` | last line of `config`: `include=~/.config/mako/global.conf` |
 | rofi | `~/.config/rofi/global.rasi` | `@import "global.rasi"` at the top of your theme (see `examples/theme.rasi`) |
 | sway | `~/.config/sway/global.conf` | `include` it in `sway/config` above the `client.*` rules (see `examples/sway.config`) |

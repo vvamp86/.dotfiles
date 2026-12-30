@@ -38,11 +38,15 @@ done
 links=(
     alacritty/global.toml:alacritty/global.toml
     btop/global.theme:btop/themes/global.theme
+    gtk/global.css:gtk-3.0/global.css
+    gtk/global.css:gtk-4.0/global.css
+    qt/global.conf:qt5ct/colors/global.conf
+    qt/global.conf:qt6ct/colors/global.conf
     mako/global.conf:mako/global.conf
     rofi/global.rasi:rofi/global.rasi
-    sway/global.conf:sway/config.d/global.conf
+    sway/global.conf:sway/global.conf
     swaylock/global.conf:swaylock/global.conf
-    tmux/global.conf:tmux/config.d/global.conf
+    tmux/global.conf:tmux/global.conf
     waybar/global.css:waybar/global.css
     zathura/global:zathura/global
 )
@@ -73,6 +77,11 @@ python3 "$root/render.py" ${render_args[@]+"${render_args[@]}"}
 for pair in "${links[@]}"; do
     link "$out/${pair%%:*}" "$config/${pair#*:}"
 done
+
+# GTK theme, icons and font; live settings are left alone with --no-reload
+gtk_args=()
+((reload)) || gtk_args+=(--no-gsettings)
+python3 "$root/gtk_settings.py" ${render_args[@]+"${render_args[@]}"} ${gtk_args[@]+"${gtk_args[@]}"}
 
 if ((preview)); then
     python3 "$root/compare.py"
