@@ -1,0 +1,1 @@
+/home/sudowoodo/.dotfiles/home-dir/.config/global-settings/generated/current/nvim/global.lua
