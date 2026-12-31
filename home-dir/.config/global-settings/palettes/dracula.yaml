@@ -1,0 +1,17 @@
+# colors are used as-is in dark mode, and darkened as needed in light mode
+dark:
+  background: "#282a36"
+  foreground: "#f8f8f2"
+light:   # Alucard; delete this block to derive it from the dark background and foreground
+  background: "#fffbeb"
+  foreground: "#1f1f1f"
+colors:
+  red: "#ff5555"
+  green: "#50fa7b"
+  yellow: "#f1fa8c"
+  blue: "#bd93f9"     # Dracula purple (its ANSI blue)
+  purple: "#ff79c6"   # Dracula pink (its ANSI magenta)
+  aqua: "#8be9fd"     # Dracula cyan
+  orange: "#ffb86c"
+  brown: "#a34d14"    # Alucard orange
+  teal: "#036a96"     # Alucard cyan

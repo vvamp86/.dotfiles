@@ -1,0 +1,27 @@
+# Qt palette roles for qt5ct and qt6ct
+output: global.conf
+link:
+  - qt5ct/global.conf
+  - qt6ct/global.conf  # under ~/.config
+colors:
+  window: background
+  window_text: text
+  base: background_deep
+  alternate_base: background_alt
+  text: text
+  button: surface
+  button_text: text
+  bright_text: error_bright
+  highlight: accent
+  highlighted_text: text_inverted
+  link: info_bright
+  link_visited: notification_bright
+  tooltip_base: background_alt
+  tooltip_text: text
+  placeholder_text: text_muted
+  light: surface_selected     # these five shade 3D edges and borders
+  midlight: surface_alt
+  mid: background_alt
+  dark: background_deep
+  shadow: background_deep
+  disabled_text: text_dim

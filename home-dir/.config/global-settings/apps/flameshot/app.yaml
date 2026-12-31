@@ -1,0 +1,8 @@
+output: global.ini
+link: []  # under ~/.config
+note: flameshot has no includes; copy the keys from {output}
+colors:
+  contrast_ui: text
+  draw: accent
+  ui: purple_bright
+  user_colors: [red, red_bright, orange_bright, yellow_bright, green_bright, aqua_bright, blue_bright, purple]

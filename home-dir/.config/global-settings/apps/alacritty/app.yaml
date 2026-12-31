@@ -1,0 +1,24 @@
+output: global.toml
+link:
+  - alacritty/global.toml  # under ~/.config
+colors:
+  primary_foreground: text_soft
+  primary_background: background_deep
+  normal:
+    black: bg0
+    red: red_bright
+    green: green_bright
+    yellow: yellow_soft
+    blue: blue_soft
+    magenta: purple_bright
+    cyan: aqua_bright
+    white: fg2
+  bright:
+    black: gray1
+    red: red_bright
+    green: green_bright
+    yellow: yellow_bright
+    blue: blue_bright
+    magenta: purple_bright
+    cyan: aqua_bright
+    white: fg2

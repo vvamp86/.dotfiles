@@ -18,11 +18,11 @@ configuration {
     urgent-foreground:           {{ app.urgent_foreground }};
     urgent-background:           {{ app.background }}26;
     active-foreground:           {{ app.active }};
-    active-background:           {{ ui.background_deep }}2b;
+    active-background:           {{ app.active_background }}2b;
 
     selected-normal-foreground:  {{ app.selected_foreground }};
     selected-normal-background:  {{ app.selected_background }};
-    selected-urgent-foreground:  {{ colors.fg2 }};
+    selected-urgent-foreground:  {{ app.selected_urgent_foreground }};
     selected-urgent-background:  {{ app.urgent_selected }};
     selected-active-foreground:  {{ app.active_selected }};
     selected-active-background:  {{ app.light_foreground }};
@@ -30,7 +30,7 @@ configuration {
     alternate-normal-foreground: @foreground;
     alternate-normal-background: {{ app.background }}03;
     alternate-urgent-foreground: @urgent-foreground;
-    alternate-urgent-background: {{ ui.background }}e6;
+    alternate-urgent-background: {{ app.alternate_urgent_background }}e6;
     alternate-active-foreground: @active-foreground;
     alternate-active-background: {{ app.background }}e0;
 }

@@ -1,0 +1,16 @@
+output: global.conf
+link:
+  - swaylock/global.conf  # under ~/.config
+colors:
+  key_highlight: teal
+  backspace_highlight: error_bright
+  caps_lock_highlight: blue_soft
+  caps_lock_backspace_highlight: red_soft
+  inside: background
+  layout_background: background
+  layout_text: text
+  ring: text
+  ring_caps_lock: text_warm
+  ring_verified: success_bright
+  ring_wrong: error_bright
+  text: text

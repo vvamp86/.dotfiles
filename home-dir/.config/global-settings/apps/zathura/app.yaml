@@ -1,0 +1,28 @@
+output: global
+link:
+  - zathura/global  # under ~/.config
+colors:
+  background: background_alt
+  foreground: text
+  notification:
+    background: background_alt
+    error: error_bright
+    warning: warning_bright
+    normal: success_bright
+  completion:
+    background: surface_alt
+    foreground: text
+    group_background: surface
+    group_foreground: text_dim
+    highlight_background: info_bright
+    highlight_foreground: surface_alt
+  index:
+    background: surface_alt
+    foreground: text
+    active_background: info_bright
+    active_foreground: surface_alt
+  inputbar: {background: background_alt, foreground: text}
+  statusbar: {background: surface_alt, foreground: text}
+  highlight: yellow_bright
+  highlight_active: accent
+  recolor: {light: background_alt, dark: text}

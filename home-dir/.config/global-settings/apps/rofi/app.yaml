@@ -1,0 +1,21 @@
+output: global.rasi
+link:
+  - rofi/global.rasi  # under ~/.config
+colors:
+  foreground: surface_alt
+  background: background_alt
+  selected_foreground: text_warm
+  selected_background: background_selected
+  urgent: red_soft
+  urgent_foreground: red_dim
+  urgent_selected: red_dim
+  active: aqua_soft
+  active_selected: red_soft
+  blue: blue_soft
+  light_background: text
+  light_foreground: bg4
+  border: border_subtle
+  separator: background_alt
+  active_background: background_deep
+  selected_urgent_foreground: fg2
+  alternate_urgent_background: background

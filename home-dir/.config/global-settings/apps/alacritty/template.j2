@@ -15,11 +15,6 @@ foreground = "{{ app.primary_foreground }}"
 {% endfor %}
 
 [colors.bright]
-black = "{{ colors.gray1 }}"
-red = "{{ colors.red_bright }}"
-green = "{{ colors.green_bright }}"
-yellow = "{{ colors.yellow_bright }}"
-blue = "{{ colors.blue_bright }}"
-magenta = "{{ colors.purple_bright }}"
-cyan = "{{ colors.aqua_bright }}"
-white = "{{ colors.fg2 }}"
+{% for name, value in app.bright.items() %}
+{{ name }} = "{{ value }}"
+{% endfor %}

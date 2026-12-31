@@ -1,0 +1,44 @@
+output: global.css
+link:
+  - waybar/global.css  # under ~/.config
+reload: {command: [pkill, -SIGUSR2, -x, waybar]}
+colors:
+  background: background
+  foreground: text
+  workspaces:
+    foreground: text
+    hover: hover_background
+    focused_background: highlight_warm
+    focused_foreground: text_on_warm
+    urgent: red_soft
+  network: {normal: orange_soft, disconnected: error, border: blue_dim}
+  audio: {normal: blue_soft, muted: red_soft}
+  cpu: green_bright
+  memory: purple_bright
+  memory_border: purple_bright
+  backlight: yellow_soft
+  disk: orange_bright
+  battery: aqua_soft
+  clock: green_soft
+  tray: text_warm
+  launcher: teal
+  media: aqua
+  taskbar:
+    foreground: text
+    border: text_dim
+    active: green_bright
+    hover: green_dim
+    urgent: urgent
+  power_profile: {saver: green_deep, balanced: yellow_bright, performance: red_bright}
+  powermenu: red
+  launchers:
+    terminal: blue_bright
+    browser: red_bright
+    files: purple_bright
+    mail: yellow_bright
+    text: blue
+    music: green_bright
+    notes: purple_dim
+  battery_critical: error_bright
+  surface: surface
+  surface_alt: surface_alt

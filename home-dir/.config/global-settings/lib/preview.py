@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Color comparison sheets (writes compare.html).
+"""Color comparison sheets (writes preview.html).
 
-  compare.py                  color editor and palette grid for every theme
-  compare.py A B              what changes between A and B
-  compare.py --save NAME      snapshot the current theme to snapshots/NAME.json
+  preview.py                  color editor and palette grid for every theme
+  preview.py A B              what changes between A and B
+  preview.py --save NAME      snapshot the current theme to snapshots/NAME.json
 
 A and B are PALETTE, PALETTE:light or a snapshot name such as "original".
 """
 import json
 import sys
 
-from generate import META_KEYS, MODES, ROOT, flat, load_theme, palette_names, read
-from oklch import contrast, distance
+from color import contrast, distance
+from theme import META_KEYS, MODES, ROOT, flat, load_apps, load_theme, palette_names, read
 
 SNAPSHOTS = ROOT / "snapshots"
 WAYBAR = "waybar.workspaces."
@@ -57,9 +57,9 @@ def table(rows):
 def palette_grid(name):
     palette, mode = name.split(":")
     colors = load_theme(palette=palette, mode=mode)["colors"]
-    suffixes = ["", *(f"_{s}" for s in read("derive.yaml")[mode]["variants"])]
+    suffixes = ["", *(f"_{s}" for s in read("shades.yaml")[mode]["variants"])]
     hues = [k for k in colors if k + "_bright" in colors]
-    neutrals = read("derive.yaml")[mode]["neutrals"]
+    neutrals = read("shades.yaml")[mode]["neutrals"]
     return (f"<h2>{name}</h2>"
             + table(["".join(cell(colors[k], k) for k in neutrals)])
             + table("".join(cell(colors[h + s], h + s) for s in suffixes) for h in hues))
@@ -103,13 +103,15 @@ def diff(a, b):
 
 
 def editor():
-    """The interactive section: palettes and rules as data, plus editor.js."""
-    theme = read("theme.yaml")
-    current = [theme.pop("palette"), theme.pop("mode", "dark")]
+    """The interactive section: palettes and rules as data, plus preview.js."""
+    settings, roles = read("settings.yaml"), read("roles.yaml")
+    current = [settings["palette"], settings.get("mode", "dark")]
+    theme = {"ui": roles["shared"], "ui_light": roles.get("light", {}),
+             **{name: spec["colors"] for name, spec in load_apps().items()}}
     data = {"specs": {n: read(f"palettes/{n}.yaml") for n in palette_names()},
-            "rules": read("derive.yaml"), "theme": theme, "pairs": PAIRS, "current": current}
+            "rules": read("shades.yaml"), "theme": theme, "pairs": PAIRS, "current": current}
     payload = json.dumps(data).replace("</", "<\\/")
-    script = (ROOT / "editor.js").read_text(encoding="utf-8")
+    script = (ROOT / "lib" / "preview.js").read_text(encoding="utf-8")
     return f"""<h2>Adjust colors</h2>
 <select id=theme></select> <select id=mode><option>dark<option>light</select>
 <div id=picks></div><div id=mock></div><div id=contrast></div><div id=grid></div>
@@ -140,8 +142,8 @@ def main(args):
     else:
         sys.exit(__doc__)
     html = f"<!doctype html><meta charset=utf-8><style>{STYLE}</style>{body}"
-    (ROOT / "compare.html").write_text(html, encoding="utf-8")
-    print("wrote compare.html")
+    (ROOT / "preview.html").write_text(html, encoding="utf-8")
+    print("wrote preview.html")
 
 
 if __name__ == "__main__":

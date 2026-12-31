@@ -1,4 +1,4 @@
-// Live editor for compare.html. The color math mirrors oklch.py and generate.py.
+// Live editor for preview.html. The color math mirrors color.py and theme.py.
 const lin = u => u <= 0.04045 ? u / 12.92 : ((u + 0.055) / 1.055) ** 2.4;
 const rgb = h => [1, 3, 5].map(i => lin(parseInt(h.slice(i, i + 2), 16) / 255));
 function toLab(h) {
@@ -53,7 +53,7 @@ function generate(spec, mode) {
   const bg = block.background || setLightness(dark.foreground, 0.955);
   const fg = block.foreground || setLightness(dark.background, 0.33);
   const hues = {};
-  for (const [name, value] of Object.entries({...spec.colors, ...spec.custom}))
+  for (const [name, value] of Object.entries(spec.colors))
     hues[name] = mode === "light" ? block[name] || readable(value, bg) : block[name] || value;
   const colors = {};
   const x = toLab(bg), y = toLab(fg);
@@ -90,7 +90,7 @@ if (typeof document !== "undefined") {
     let target = spec, source = saved, key = name;
     if (mode === "light") { target = spec.light ||= {}; source = saved.light || {}; }
     else if (name === "background" || name === "foreground") { target = spec.dark; source = saved.dark; }
-    else { const g = name in spec.colors ? "colors" : "custom"; target = spec[g]; source = saved[g]; }
+    else { target = spec.colors; source = saved.colors; }
     if (value !== null) target[key] = value.toLowerCase();
     else if (key in source) target[key] = source[key];
     else delete target[key];

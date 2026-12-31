@@ -1,0 +1,17 @@
+output: global.conf
+link:
+  - tmux/config.d/global.conf  # under ~/.config
+reload:
+  check: [tmux, info]     # only when a server is running; failures are reported
+  command: [tmux, source-file, "{target}"]
+colors:
+  clock: accent
+  copy_mode: {foreground: text_inverted, background: info_bright}
+  pane_border: text
+  pane_active_border: success
+  status: {foreground: red}
+  status_right: {foreground: text_on_warm, background: yellow}
+  window_current: {foreground: text_inverted, background: red}
+  window: {foreground: red, background: background_deep, name: text_soft, flags: yellow}
+  window_bell: {foreground: text_inverted, background: purple_bright}
+  message: {foreground: text_inverted, background: info}

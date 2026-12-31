@@ -3,14 +3,12 @@
 
 Updates those keys in gtk-3.0 and gtk-4.0 settings.ini, makes each gtk.css
 import the generated colors, then sets the same values with gsettings.
+Called by apply.py.
 """
-import argparse
 import os
 import shutil
 import subprocess
 from pathlib import Path
-
-from generate import MODES, load_appearance, read
 
 
 def update_ini(path, values):
@@ -79,20 +77,12 @@ def theme_installed(name):
     return any((root / name).is_dir() for root in roots)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--mode", choices=MODES, help="default: theme.yaml")
-    parser.add_argument("--palette", help="accepted for apply.sh; not used here")
-    parser.add_argument("--no-gsettings", action="store_true", help="only edit the files")
-    args = parser.parse_args()
-
-    mode = args.mode or read("theme.yaml").get("mode", "dark")
-    look = load_appearance(mode)
-    font = look["font"]
-    theme, icons = look["gtk_theme"], look["icons"]["theme"]
+def apply(config, mode, appearance, gsettings=True):
+    """appearance is theme["appearance"]; config is the XDG config directory."""
+    font = appearance["font"]
+    theme, icons = appearance["gtk_theme"], appearance["icons"]["theme"]
     name = f"{font['family']} {font['sizes'].get('gtk', font['size'])}"
 
-    config = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
     for version in ("gtk-3.0", "gtk-4.0"):
         update_ini(config / version / "settings.ini", {
             "gtk-theme-name": theme,
@@ -107,7 +97,7 @@ def main():
     if not theme_installed(theme):
         print(f"WARNING theme {theme} not found; install adw-gtk-theme")
 
-    if args.no_gsettings or not shutil.which("gsettings"):
+    if not gsettings or not shutil.which("gsettings"):
         return
     for key, value in (("gtk-theme", theme), ("icon-theme", icons), ("font-name", name),
                        ("color-scheme", f"prefer-{mode}")):
@@ -115,7 +105,3 @@ def main():
                                 capture_output=True, text=True)
         if result.returncode:
             print(f"gsettings {key} failed: {result.stderr.strip()}")
-
-
-if __name__ == "__main__":
-    main()

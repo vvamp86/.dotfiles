@@ -1,0 +1,27 @@
+# Overrides the Minimal theme's color variables
+output: global.css
+link: []  # under ~/.config
+colors:
+  accent: accent
+  bg1: background             # notes
+  bg2: background_alt         # sidebars
+  bg3: surface                # hover and active items
+  ui1: surface                # borders, faint to strong
+  ui2: surface_alt
+  ui3: surface_selected
+  tx1: text
+  tx2: text_muted
+  tx3: text_dim
+  tx4: text_muted
+  ax1: accent
+  ax2: orange_soft
+  ax3: accent
+  sp1: text_inverted          # text on accent buttons
+  color-red: red_bright
+  color-orange: orange_bright
+  color-yellow: yellow_soft
+  color-green: green_bright
+  color-cyan: aqua_bright
+  color-blue: blue_soft
+  color-purple: purple_bright
+  color-pink: purple_soft

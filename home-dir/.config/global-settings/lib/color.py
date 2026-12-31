@@ -1,6 +1,6 @@
 """Hex color math (OKLab, OKLCH, WCAG contrast), standard library only.
 
-editor.js mirrors these formulas; change both together.
+preview.js mirrors these formulas; change both together.
 """
 from math import atan2, cos, hypot, sin
 

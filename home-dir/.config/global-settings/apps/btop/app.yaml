@@ -1,0 +1,18 @@
+output: global.theme
+link:
+  - btop/themes/global.theme  # under ~/.config
+colors:
+  highlight: red_soft
+  selected: yellow_soft
+  process_misc: green_soft
+  graph_muted: border
+  graph_green: aqua_soft
+  graph_aqua: blue_soft
+  graph_orange: orange_soft
+  graph_purple: purple_bright
+  main_background: background
+  main_foreground: text
+  title: accent
+  selected_foreground: text_inverted
+  inactive: text_muted
+  meter_background: surface

@@ -1,0 +1,10 @@
+output: global.conf
+link:
+  - mako/global.conf  # under ~/.config
+reload: {command: [makoctl, reload]}
+colors:
+  background: text_warm
+  text: background
+  progress: blue_soft
+  border: background
+  urgent_border: red_soft

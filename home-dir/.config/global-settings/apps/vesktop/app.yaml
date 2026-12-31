@@ -1,0 +1,19 @@
+# Discord (Vesktop) roles
+output: global.theme.css
+link:
+  - vesktop/themes/global.theme.css  # under ~/.config
+colors:
+  background: background
+  sidebar: background_alt
+  surface: surface
+  hover: text_muted            # hover and selected are drawn translucent
+  selected: text_muted
+  text: text
+  text_muted: text_muted
+  border: surface_alt
+  accent: accent
+  accent_text: text_inverted
+  link: info_bright
+  success: success_bright
+  warning: warning_bright
+  error: error_bright

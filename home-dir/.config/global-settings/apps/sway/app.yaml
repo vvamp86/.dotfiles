@@ -1,0 +1,18 @@
+# each line becomes "set $name #hex"
+output: global.conf
+link:
+  - sway/config.d/global.conf  # under ~/.config
+reload: {command: [swaymsg, reload]}
+colors:
+  focused_border: window_focused
+  focused_background: window_focused_background
+  focused_text: window_focused_text
+  focused_accent: brown              # indicator and child border
+  unfocused_background: window_unfocused   # also their border
+  unfocused_text: window_unfocused_text
+  unfocused_accent: background
+  inactive_accent: background_deep   # focused_inactive
+  urgent_background: window_urgent   # also the border
+  urgent_text: window_urgent_text
+  urgent_indicator: yellow_soft
+  desktop_background: text_warm
