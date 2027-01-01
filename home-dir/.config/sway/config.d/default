@@ -44,7 +44,7 @@ set $secondary_music youtube-music
 # PDF Viewer
 # primary & secondary
 set $primary_pdf_viewer zathura
-set $secondary_pdf_viewer sioyek
+set $secondary_pdf_viewer zathura
 
 # File Explorers
 set $primary_file_explorer pcmanfm

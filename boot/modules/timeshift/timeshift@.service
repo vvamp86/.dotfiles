@@ -1,0 +1,6 @@
+[Unit]
+Description=Timeshift %i snapshot and rotation
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/timeshift-rotate %i

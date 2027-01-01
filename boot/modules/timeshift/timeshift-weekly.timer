@@ -1,0 +1,10 @@
+[Unit]
+Description=Timeshift weekly snapshot timer
+
+[Timer]
+OnCalendar=Mon,Thu 02:00:00
+Persistent=true
+Unit=timeshift@weekly.service
+
+[Install]
+WantedBy=timers.target

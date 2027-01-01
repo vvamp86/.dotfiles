@@ -1,0 +1,8 @@
+[greeter]
+background = {{ wallpaper }}
+user-background = false
+# theme, icons and cursor are left out, so GTK's settings.ini decides them.
+# The greeter would otherwise force "Sans 10", so the font is copied here.
+font-name = {{ font }} {{ font_size }}
+position = 10%,start 50%,center
+indicators = ~host;~spacer;~session;~clock;~power

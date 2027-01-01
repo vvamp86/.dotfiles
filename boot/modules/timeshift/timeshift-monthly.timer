@@ -1,0 +1,10 @@
+[Unit]
+Description=Timeshift monthly snapshot timer
+
+[Timer]
+OnCalendar=*-*-01 03:00:00
+Persistent=true
+Unit=timeshift@monthly.service
+
+[Install]
+WantedBy=timers.target

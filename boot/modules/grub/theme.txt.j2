@@ -1,0 +1,30 @@
+title-text: ""
+desktop-image: "wallpaper.png"
+desktop-color: "{{ bg }}"
+terminal-font: "Rice Regular {{ font_px }}"
+
++ boot_menu {
+    left = 25%
+    width = 50%
+    top = 30%
+    height = 40%
+    item_font = "Rice Regular {{ font_px }}"
+    item_color = "{{ fg }}"
+    selected_item_color = "{{ accent }}"
+    item_height = {{ font_px * 2 }}
+    item_spacing = {{ font_px // 2 }}
+}
+
++ progress_bar {
+    id = "__timeout__"
+    left = 25%
+    width = 50%
+    top = 80%
+    height = {{ font_px * 2 }}
+    font = "Rice Regular {{ font_px }}"
+    text = "%d seconds left"
+    text_color = "{{ fg }}"
+    fg_color = "{{ accent }}"
+    bg_color = "{{ surface }}"
+    border_color = "{{ accent }}"
+}

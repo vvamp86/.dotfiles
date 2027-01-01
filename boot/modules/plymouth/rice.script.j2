@@ -1,0 +1,73 @@
+# Text is pre-rendered to PNG by install.sh, so no fonts are needed in the initramfs.
+Window.SetBackgroundTopColor({{ bg_rgb | join(", ") }});
+Window.SetBackgroundBottomColor({{ bg_rgb | join(", ") }});
+
+screen_w = Window.GetWidth();
+screen_h = Window.GetHeight();
+
+# wallpaper, scaled to cover the screen
+wall = Image("wallpaper.png");
+scale = Math.Max(screen_w / wall.GetWidth(), screen_h / wall.GetHeight());
+wall = wall.Scale(wall.GetWidth() * scale, wall.GetHeight() * scale);
+wall_sprite = Sprite(wall);
+wall_sprite.SetPosition(screen_w / 2 - wall.GetWidth() / 2, screen_h / 2 - wall.GetHeight() / 2, -10);
+
+mode = Plymouth.GetMode();
+if (mode == "shutdown")
+    label = Image("shutdown.png");
+else if (mode == "reboot")
+    label = Image("reboot.png");
+else
+    label = Image("boot.png");
+label_sprite = Sprite(label);
+label_sprite.SetPosition(screen_w / 2 - label.GetWidth() / 2, screen_h / 2, 1);
+
+# progress bar (boot only)
+bar_w = Math.Int(screen_w * 0.3);
+bar_h = 6;
+bar_x = screen_w / 2 - bar_w / 2;
+bar_y = screen_h * 0.7;
+bar_image = Image("bar.png");
+bar_sprite = Sprite();
+bar_sprite.SetPosition(bar_x, bar_y, 1);
+
+fun on_progress(time, progress)
+{
+    width = Math.Int(bar_w * progress);
+    if (width > 0)
+        bar_sprite.SetImage(bar_image.Scale(width, bar_h));
+}
+if (mode == "boot")
+    Plymouth.SetBootProgressFunction(on_progress);
+
+# disk password prompt (used only with encrypted disks)
+dot_image = Image("bullet.png");
+dots = [];
+
+fun on_password(prompt, count)
+{
+    bar_sprite.SetOpacity(0);
+    label_sprite.SetImage(Image("password.png"));
+    label_sprite.SetX(screen_w / 2 - label_sprite.GetImage().GetWidth() / 2);
+    for (i = 0; dots[i] || i < count; i++) {
+        if (!dots[i]) {
+            dots[i] = Sprite(dot_image);
+            dots[i].SetPosition(bar_x + i * dot_image.GetWidth(), bar_y, 2);
+        }
+        if (i < count)
+            dots[i].SetOpacity(1);
+        else
+            dots[i].SetOpacity(0);
+    }
+}
+Plymouth.SetDisplayPasswordFunction(on_password);
+
+fun on_normal()
+{
+    for (i = 0; dots[i]; i++)
+        dots[i].SetOpacity(0);
+    bar_sprite.SetOpacity(1);
+    label_sprite.SetImage(label);
+    label_sprite.SetX(screen_w / 2 - label.GetWidth() / 2);
+}
+Plymouth.SetDisplayNormalFunction(on_normal);

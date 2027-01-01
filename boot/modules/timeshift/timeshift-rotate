@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# timeshift-rotate 8h|weekly|monthly            snapshot, then prune
+# timeshift-rotate 8h|weekly|monthly --dry-run  show what pruning would delete
+#
+# Timeshift's own rotation skips snapshots that have a comment. The comment is
+# therefore what marks a snapshot as ours: only exact matches are ever deleted.
+set -euo pipefail
+
+case ${1:-} in
+    8h)      tag=H ;;
+    weekly)  tag=W ;;
+    monthly) tag=M ;;
+    *) echo "usage: $0 8h|weekly|monthly [--dry-run]" >&2; exit 2 ;;
+esac
+name=$1 comment="$1 snapshot" dry=${2:-}
+[[ -z $dry || $dry == --dry-run ]] || { echo "unknown option: $dry" >&2; exit 2; }
+
+# shellcheck source=/dev/null
+. "${ROTATE_CONF:-/etc/timeshift-rotate.conf}"
+var=KEEP_$name
+keep=${!var}
+[[ $keep =~ ^[1-9][0-9]*$ ]] || { echo "bad $var: $keep" >&2; exit 1; }
+
+# timers can fire together after boot; timeshift allows one instance at a time
+exec 9>"${ROTATE_LOCK:-/run/lock/timeshift-rotate.lock}"
+flock 9
+
+[[ $dry ]] || timeshift --create --scripted --comments "$comment" --tags "$tag"
+
+# list rows: NUM  >  NAME  TAGS  DESCRIPTION
+listing=$(timeshift --list --scripted)
+matches=$(
+    awk -v c="$comment" '
+        $2 == ">" {
+            line = $0; sub(/[[:space:]]+$/, "", line)
+            n = length(line) - length(c)
+            if (n > 0 && substr(line, n + 1) == c && substr(line, n, 1) ~ /[[:space:]]/)
+                print $3
+        }' <<<"$listing" | sort -r | tail -n +"$((keep + 1))"
+)
+
+for snap in $matches; do
+    if [[ $dry ]]; then
+        echo "would delete $snap ($comment)"
+    else
+        timeshift --delete --scripted --snapshot "$snap"
+    fi
+done
